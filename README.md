@@ -4,7 +4,7 @@
 
 **Semen Melnikov** ([@JoYfanCode](https://github.com/JoYfanCode)), project organizer
 
-Research software and four notes, version 1.0.0, 30 December 2026
+Research software and four notes, version 1.0.1, 30 December 2026
 
 How does a sequence change if its own recent values tell it how far to look back? Start with $m$ ones. At step $n>m$, use the previous $m$ entries as delays. For the arithmetic mean the rule is
 
@@ -71,4 +71,14 @@ The [paper directory](paper) contains the LaTeX sources and generated figures. R
 
 Semen Melnikov organized the project, directed the investigation, suggested comparing related recursions and requested formal verification and publication. OpenAI Codex agents developed the mathematical arguments, wrote the Lean proofs and numerical code, drafted the research notes and ran the checks. The agents shared intermediate results. Their checks do not constitute independent peer review.
 
-Cite as Semen Melnikov (project organizer), *Averaged extensions of Golomb's triangular recursion*, research software and notes, version 1.0.0, 2026. See [CITATION.cff](CITATION.cff) for citation metadata and [SHA256SUMS](SHA256SUMS) for file digests.
+Cite as Semen Melnikov (project organizer), *Averaged extensions of Golomb's triangular recursion*, research software and notes, version 1.0.1, 2026. See [CITATION.cff](CITATION.cff) for citation metadata and [SHA256SUMS](SHA256SUMS) for file digests.
+
+## Licenses
+
+Copyright (c) 2026 Semen Melnikov, where applicable.
+
+- The Lean and Python code, scripts and build configuration are covered by the [MIT License](LICENSE).
+- The research notes, figures, documentation and any accompanying LaTeX sources are covered by [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([license text](LICENSES/CC-BY-4.0.txt)). Please credit Semen Melnikov as project organizer, link to this repository and the license, and indicate any changes.
+- These terms apply to the project's own materials. Third-party works retain their respective licenses.
+
+The software version 1.0.1 adds licenses and updates the citation metadata and checksums. The proofs and PDF files are byte-for-byte identical to those in [version 1.0.0](https://github.com/JoYfanCode/golomb-triangular-recursion/releases/tag/v1.0.0). The four papers retain their original manuscript version 1.0.0.

@@ -7,10 +7,11 @@ authors:
     given-names: "Semen"
     alias: "JoYfanCode"
     website: "https://github.com/JoYfanCode"
-version: "1.0.0"
+version: "1.0.1"
+license: "MIT"
 date-released: "2026-12-30"
 repository-code: "https://github.com/JoYfanCode/golomb-triangular-recursion"
-url: "https://github.com/JoYfanCode/golomb-triangular-recursion/releases/tag/v1.0.0"
+url: "https://github.com/JoYfanCode/golomb-triangular-recursion/releases/tag/v1.0.1"
 abstract: >-
   Lean 4 proofs, numerical checks and four research notes on averaged extensions
   of Golomb's triangular recursion. The notes study the near-critical crossover,
@@ -20,6 +21,7 @@ abstract: >-
   A403125 remains unresolved here. Semen Melnikov directed the project.
   OpenAI Codex agents developed the proofs, code and exposition.
   The notes have not been peer reviewed and no priority claim is made.
+  Code is licensed under MIT. Research notes, figures and documentation are licensed under CC BY 4.0.
 keywords:
   - nested recurrences
   - Golomb recursion
