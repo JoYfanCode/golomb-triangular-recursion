@@ -1,5 +1,7 @@
 # Averaged extensions of Golomb's triangular recursion
 
+[![DOI](https://zenodo.org/badge/1517627203.svg)](https://doi.org/10.5281/zenodo.25792330)
+
 [![Check proofs](https://github.com/JoYfanCode/golomb-triangular-recursion/actions/workflows/lean.yml/badge.svg)](https://github.com/JoYfanCode/golomb-triangular-recursion/actions/workflows/lean.yml)
 
 **Semen Melnikov** ([@JoYfanCode](https://github.com/JoYfanCode)), project organizer
@@ -72,6 +74,8 @@ The [paper directory](paper) contains the LaTeX sources and generated figures. R
 Semen Melnikov organized the project, directed the investigation, suggested comparing related recursions and requested formal verification and publication. OpenAI Codex agents developed the mathematical arguments, wrote the Lean proofs and numerical code, drafted the research notes and ran the checks. The agents shared intermediate results. Their checks do not constitute independent peer review.
 
 Cite as Semen Melnikov (project organizer), *Averaged extensions of Golomb's triangular recursion*, research software and notes, version 1.0.1, 2026. See [CITATION.cff](CITATION.cff) for citation metadata and [SHA256SUMS](SHA256SUMS) for file digests.
+
+Cite v1.0.1 using [10.5281/zenodo.25792331](https://doi.org/10.5281/zenodo.25792331). The [project DOI](https://doi.org/10.5281/zenodo.25792330) resolves to the latest archived version.
 
 ## Licenses
 

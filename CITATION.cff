@@ -9,6 +9,8 @@ authors:
     website: "https://github.com/JoYfanCode"
 version: "1.0.1"
 license: "MIT"
+# Update this version-specific DOI when preparing the next release.
+doi: "10.5281/zenodo.25792331"
 date-released: "2026-12-30"
 repository-code: "https://github.com/JoYfanCode/golomb-triangular-recursion"
 url: "https://github.com/JoYfanCode/golomb-triangular-recursion/releases/tag/v1.0.1"
