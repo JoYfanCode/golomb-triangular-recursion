@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,includefoot,footskip=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Block laws and oscillations in critical triangular recursions},pdfauthor={Semen Melnikov (project organizer)},pdfsubject={Research note, version 1.0.0. Proofs and formalization by OpenAI Codex.}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Zp}{\mathbb Z_{>0}}
+\newcommand{\dd}{\delta}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\pagestyle{plain}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.5ex minus -.2ex}{1.0ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\begin{document}
+\pdfbookmark[0]{Block laws and oscillations in critical triangular recursions}{title}
+\begin{center}
+  {\fontsize{14}{17}\selectfont\bfseries Block laws and oscillations in critical triangular recursions\par}
+  \vspace{8pt}
+  Semen Melnikov \quad (project organizer)\\[4pt]
+  {\footnotesize Research note, version 1.0.0 \quad 30 December 2026 \quad AI contributions in Section \ref{sec:lean}}
+\end{center}
+\begin{abstract}
+We consider a critical triangular recursion in which each new term is one plus a function of $m$ earlier values. Suppose only that the function lies between the smallest and largest of its inputs. Then $a_n$ has order $\sqrt n$, and the lower and upper limits of $a_n/\sqrt n$ have product $2$. These limits can differ. We construct a fixed, order-sensitive rule with $178$ inputs for which the even and odd subsequences remain separated after normalization. For rules monotone on ordered inputs, we give a test for each early block to have full width and realize every admissible shift of the triangular tail. The main results have been checked in Lean 4.
+\end{abstract}
+
+\section{The recursion}
+We start from the fourth problem in Section~6 of Mantovanelli~\cite{M} and allow arbitrary internal rules. Given $m\ge1$ and $F:\Zp^m\to\Zp$, let
+\begin{equation}\label{eq:a}
+ a_1=\cdots=a_m=1,\qquad
+ a_n=1+F(X(n)),\qquad X_j(n)=a_{n-a_{n-j}}
+ \quad(n>m,\ 1\le j\le m).
+\end{equation}
+In this note an \emph{internal} rule satisfies
+\begin{equation}\label{eq:internal}
+             \min_j x_j\le F(x)\le\max_j x_j .
+\end{equation}
+For an internal real mean $M$ we take $F=\fl{M}$ on integer inputs. Conversely an internal integer rule can be used as $M$ at these inputs and extended by the minimum elsewhere. A continuous internal extension is possible too. Interpolate the lattice values multilinearly in each unit cube of $[1,\infty)^m$, extend using $x_j\mapsto\max(1,x_j)$, then project onto $[\min x_j,\max x_j]$. No claim about non-internal maps is intended.
+
+The initial values and \eqref{eq:internal} give $1\le a_n\le n$ by induction. Indeed, each address belongs to $[1,n-1]$ once this holds at earlier indices. Thus \eqref{eq:a} always has a unique solution. For reference write $T_k=k(k+1)/2$. The \emph{standard} sequence has
+\[
+ a_n=k \ \Longleftrightarrow\ m+T_{k-1}\le n<m+T_k
+ \qquad(k\ge2).
+\]
+Mantovanelli~\cite[Definition 3.1 and Theorem 3.2]{M} gives a sufficient condition for this law. Section~\ref{sec:lean} discusses earlier results on ranks and shifts.
+
+\section{Monotone rules and the complete list of shifts}\label{sec:mono}
+We say $F$ is \emph{isotone on ordered inputs} if $F(x)\le F(y)$ for $x\le y$ coordinatewise whenever both tuples are nondecreasing. All assertions of this section assume this property and \eqref{eq:internal}.
+
+\begin{theorem}\label{th:blocks}
+The sequence increases by zero or one at each step. Each $k\ge2$ occurs in a single nonempty block of width $w_k\le k$. Write $s_k$ for its first index. For $1\le p<m$ one can test for full width independently of earlier widths.
+\begin{equation}\label{eq:probe}
+ w_{p+1}=p+1\quad\Longleftrightarrow\quad
+ F(\underbrace{p,\ldots,p}_{p},\underbrace{p+1,\ldots,p+1}_{m-p})=p .
+\end{equation}
+For $k>m$ one has $w_k=k$. In particular the $m-1$ tests decide the standard law. Every tail is specified by the integer $B=s_{m+1}$, with
+\begin{equation}\label{eq:shift}
+   2m\le B\le m+T_m,\qquad s_k=B+T_{k-1}-T_m\quad(k>m).
+\end{equation}
+Every integer in this interval occurs, even for symmetric coordinatewise nondecreasing rules.
+\end{theorem}
+
+\begin{proof}
+First $a_{m+1}=2$. Assume the increments are zero or one up to $n-1$, with $n>m+1$. The rows $X(n-1)$ and $X(n)$ are nondecreasing in the coordinate $j$. For fixed $j$, the address increases by zero or one, so the two entries differ by zero or one. Isotonicity gives $a_n\ge a_{n-1}$. Also $X_m(n)=a_{n-a_{n-m}}\le a_{n-1}$, giving the other inequality by internality.
+
+If $k$ first occurs at $s$ and persists through $s+k-1$, then at $s+k$ all delays are at most $k$. Every address is in the block, so $a_{s+k}=k+1$. Since steps have size at most one this proves existence of every block and the upper bound on widths.
+
+For $1\le r<k$ and $1\le j<k$, the delay at $s+r$ is at least $k-\max(0,j-r)$. Thus $s+r-a_{s+r-j}<s$. If $k>m$, all entries are therefore at most $k-1$ for these $r$. This forces $w_k=k$. Otherwise write $k=p+1$. If $w_k=k$, at $s+p$ the first $p$ delays equal $k$ and the remaining ones are at most $p$. The first $p$ reads are $a_{s-1}=p$, and the others are $k$. This proves necessity in \eqref{eq:probe}. If the first rise to $k+1$ occurs at $s+r$, $1\le r\le p$, then the first $p$ entries are at most $p$ as above and all others are at most $k$. Comparing to the test tuple gives a contradiction when the test returns $p$. Summing the widths starting at $s_2=m+1$ gives \eqref{eq:shift}.
+
+For attainment pick $1\le w\le k\le m$ and put $L=\min x_j$, $U=\max x_j$. Use
+\[
+   F(x)=\min\{U,\max\{L,k-\mathbf{1}_{\{L<w\}}\}\}.
+\]
+Here $\mathbf{1}_{\{L<w\}}$ is the indicator of $L<w$. This rule is isotone and internal. With $k=1$ it gives the standard law. For $k\ge2$ one has $a_{m+t-1}=t$ for $1\le t\le k$. Indeed at $m+t$, $t<k$, the last delay is one, the largest read is $t$, and $F$ chooses it. For $s=m+k-1$ and $1\le r\le w$, suppose $k$ has persisted from $s$ through $s+r-1$. At $s+r$ the first read is $a_{m+r-1}=r$, while the last is $k$ since the last delay $a_{k-1+r}$ is at most $r$. Thus the width of $k$ is $w$. Later blocks are full by \eqref{eq:probe} and the result for $k>m$. The loss $m+T_m-B$ is $T_{k-1}-w+1$. These numbers cover every integer from $0$ to $T_{m-1}$.
+\end{proof}
+
+\begin{corollary}\label{cor:r}
+Suppose for some $1\le r\le m$, on ordered tuples $F(x)=x_m$ holds exactly when $x_r=x_m$. Then the widths of $2,\ldots,r$ are one, and those of all $k>r$ are $k$. Consequently
+\[
+ s_k=m+T_{k-1}-T_{r-1}\qquad(k>r).
+\]
+\end{corollary}
+\begin{proof}
+At $m+t$ for $1\le t\le r$, the $r$th delay is one. Inductively the $r$th read is the largest, equal to $t$, so $a_{m+t}=t+1$. For $r\le p<m$ the test tuple in \eqref{eq:probe} has $x_r=p<x_m$ and thus passes the test.
+\end{proof}
+
+The $r$th order statistic is an example. For a weighted quasi-arithmetic mean with a continuous strictly monotone generator and nonnegative weights of sum one, $r$ is the first positive weight on the ordered row. The real mean reaches the maximum only if every positive weight is on that maximum. Taking the floor preserves this criterion. The same argument applies to means of adjacent ranks, including the arithmetic average of the two middle entries. For even $m$ the latter and the lower median give the same sequence. The upper median corresponds to $r=m/2+1$.
+
+\section{Internality alone}\label{sec:prod}
+From here on $F$ is internal but may fail to be monotone or symmetric. Put
+\[
+ \lambda=\liminf_{n\to\infty}\frac{a_n}{\sqrt n},\qquad
+ \Lambda=\limsup_{n\to\infty}\frac{a_n}{\sqrt n}.
+\]
+\begin{theorem}\label{th:product}
+For every $m\ge1$ and every internal rule, $0<\lambda\le\Lambda<\infty$ and
+\begin{equation}\label{eq:product}
+                    \lambda\Lambda=2.
+\end{equation}
+In particular the only possible limit of $a_n/\sqrt n$ is $\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+We first obtain order bounds. Set $C=3m+1$, $S_0=2m+1$ and $S_{u+1}=S_u+C(u+2)$. We claim that for all integers $u\ge0$,
+\begin{equation}\label{eq:envelope}
+ \begin{aligned}
+   1\le i<S_u &\quad\Longrightarrow\quad a_i+m+1\le C(u+1),\\
+   i\ge S_u-m &\quad\Longrightarrow\quad a_i\ge u+2 .
+ \end{aligned}
+\end{equation}
+For $u=0$ use $a_i\le i$ and $a_i\ge2$ for $i>m$. Assume \eqref{eq:envelope}. At $n\ge S_u$ every delay is at least $u+2$. Divide $[S_u,S_{u+1})$ into $C$ intervals of length $u+2$. Each read precedes the interval containing $n$. Thus the upper bound can increase by at most one per interval, proving the new first line. Put $S=S_{u+1}$. Beyond $S$ the running maximum can increase by at most one per step. Hence for $n\ge S-m$ and $1\le j\le m$ we have
+\[
+ a_{n-j}\le C(u+2)-m-1+\max(0,n-S).
+\]
+It follows that $n-a_{n-j}\ge S_u-m$. The previous lower bound and \eqref{eq:internal} prove the new second line.
+
+Direct summation gives $C(u+2)^2/6\le S_u\le C(u+1)^2$. For $S_u\le n<S_{u+1}$ apply the lower estimate on $a_n$ at $u$ and the upper one at $u+1$. Including $n<S_0$ by $1\le a_n\le n$ yields
+\begin{equation}\label{eq:growth}
+ n<C a_n^2,\qquad a_n^2\le6Cn.
+\end{equation}
+
+For the sharp relation, write $x=\sqrt n$, $b=a_{n-j}$ and $y=\sqrt{n-b}$, so $(x-y)(x+y)=b$. Fix $U>\Lambda$ and $0<\varepsilon<1$. Eventually $b\le Ux$ uniformly in $j$, whence $x-y\le U$ and $x+y\ge(2-\varepsilon)x$. Thus $(2-\varepsilon)(x-y)\le U$. Choose an entry realizing the minimum of the row. For that $j$ we have $a_{n-b}+1\le a_n$. Induction, with a constant $K$ absorbing the finite initial segment, gives
+\[
+ (2-\varepsilon)\sqrt n\le U a_n+K .
+\]
+This proves $(2-\varepsilon)\le U\lambda$.
+
+Conversely, fix $0<V<\lambda$. Eventually $b\ge V\sqrt{n-j}\ge V(x-\sqrt m)$. Since $x+y\le2x$, we have $(2+\varepsilon)(x-y)\ge V$ for large $n$. This time use a maximum of the row, so that $a_n\le a_{n-b}+1$. Induction gives
+\[
+               V a_n\le (2+\varepsilon)\sqrt n+K'.
+\]
+Thus $V\Lambda\le2+\varepsilon$. Taking $U\downarrow\Lambda$, $V\uparrow\lambda$ and $\varepsilon\downarrow0$ proves \eqref{eq:product}.
+\end{proof}
+
+\section{Recognizing a triangular tail}
+\begin{theorem}\label{th:tail}
+For any internal rule the following statements are equivalent.
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item Some interval of length $k\ge m$ consists entirely of $k$'s.
+\item The sequence eventually consists of successive blocks of $k$ copies of $k$, with the height increasing by one at each block.
+\item The sequence is eventually nondecreasing.
+\end{enumerate}
+If these conditions fail, every interval $[N,N+4D]$ with $N\ge Cm^2$ and $D=6C(\lceil\sqrt N\rceil+4)$ contains a downward step. Here $C=3m+1$.
+\end{theorem}
+\begin{proof}
+Suppose $a_s=\cdots=a_{s+k-1}=k$, $k\ge m$. At $s+k$ all delays are $k$. At $s+k+r$ for $1\le r<k$, assuming all new terms so far equal $k+1$, the delays are $k$ or $k+1$. The reads stay in $[s,s+k-1]$. At $r=k$ all delays are $k+1$ since $k\ge m$. This proves the next complete block, and iteration proves the first implication. The second is immediate.
+
+By \eqref{eq:growth}, on $[N,N+4D]$ we have $m<a_i\le D$ since $6C(N+4D)\le D^2$. If there is no downward step, the increments from $N+D$ on within the interval are at most one, as all addresses there stay in the interval. A constant segment from $N+2D$ to $N+3D$ already contains a complete block. Otherwise take a rise at $s$ with $N+2D<s\le N+3D$, and put $k=a_s$. For $1\le r<k$, $1\le j\le m$, the delay at $s+r$ is at least $k-\max(0,j-r)$. Thus each address is in $[N,s-1]$, where all values are at most $k-1$. This forces $a_{s+r}=k$ and proves the result.
+\end{proof}
+
+There is also a finite test for the \emph{entire} standard law without monotonicity. Using the standard sequence $b$ as a reference, evaluate $F$ only on its rows for
+\[
+                      m<n\le m+T_m-1.
+\]
+The necessary and sufficient condition is $F(X^b(n))=b_n-1$ on this finite list. Indeed agreement propagates by induction through the block of $m$ copies of $m$, after which Theorem~\ref{th:tail} applies. For $m=1$ the initial one suffices.
+
+\paragraph{Sharp order of the intervals.}
+Take $m=3$ and select the repeated value if there is one, otherwise the maximum. This symmetric rule is internal but decreases from $(1,2,3)$ to $(2,2,3)$. For every $k\ge4$ its solution satisfies
+\[
+ a_{T_{k-1}+r}=
+ \begin{cases}
+  k-1,&r=k-2,\\
+  k,&0\le r<k,\ r\ne k-2.
+ \end{cases}
+\]
+Indeed the first nine entries are $1,1,1,2,3,4,4,3,4$. For the step from $k$ to $k+1$, write $s=T_{k-1}$. At $s+k$ the first and third delays are $k$, hence both read $a_s=k$. At offset one the first two delays read $a_s$ and $a_{s+1}$, both equal to $k$. At offsets $2\le r\le k-1$ the first two delays both equal $k+1$, giving two copies of $a_{s+r-1}$. At offset $k$ the second and third delays give two copies of $a_{s+k-1}$. This proves the formula. Thus downward steps can be separated by gaps of order $\sqrt n$ even though $a_n/\sqrt n\to\sqrt2$.
+
+\section{A rule with two separated subsequences}\label{sec:sep}
+Internality by itself cannot force convergence in Theorem~\ref{th:product}. The rule below depends on input order. We have not optimized its arity.
+
+\begin{theorem}\label{th:bad}
+There is a single internal rule with $m=178$ such that for every $n\ge259$,
+\begin{equation}\label{eq:split}
+  \begin{cases}
+     a_n\ge2\sqrt n &n\equiv0\pmod2,\\
+     a_n\le\sqrt{n+222} &n\equiv1\pmod2.
+  \end{cases}
+\end{equation}
+In particular $\lambda\le1$ and $\Lambda\ge2$. The rule uses only the row $X(n)$.
+\end{theorem}
+
+\paragraph{Idea.}
+Two different heights can support each other. A short delay lets a large inherited value grow rapidly. A long delay slows down growth on the other subsequence. To maintain this arrangement, a rule that has no direct access to $n$ must distinguish which entries play each role. We use residues of some earlier terms to recover the phase from comparisons within the current row. Four phases are reserved for taking endpoints without rounding.
+
+\paragraph{The rule.}
+All residues below use the representatives $0,\ldots,15$. Fix the array
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrr}
+  s&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\ \hline
+  D_s& *& *& *& *&1&1&0&1&4&0&8&4&1&8&12&12
+\end{array}
+\]
+and the set of slots $J=\{82,\ldots,97\}$. For a candidate phase $p$ and a slot $j\in J$, put $s=(p-j)\bmod16$. Leave the slot unmarked if $s<4$. Otherwise put $e=(p-D_s)\bmod16$ and mark the slot high for even $e$ and low for odd $e$.
+
+A phase fits a tuple $x$ if every high entry is strictly greater than every low entry. Enumerating the sixteen residues gives three facts.
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item Every phase marks at least one entry of each type.
+\item For every ordered pair $p\ne q$ there is a slot high for $p$ and low for $q$.
+\item For every $p$ there is a marked slot with $s$ of parity opposite to $p$, $e<4$ and $e$ of the same parity as $p$.
+\end{enumerate}
+The second fact applied in both directions implies that at most one phase fits.
+
+Use the fitting phase if it exists. Otherwise find the first position $d$ of the maximal constant suffix of $x$ ending at slot $178$. If $d<81$ set $p=16$ as a special start symbol, and otherwise take $p=d\bmod16$. Put
+\[
+    b=1+\min_{j\in J\cup\{1,178\}}x_j,\qquad
+    t=1+\max_{j\in J\cup\{1,178\}}x_j .
+\]
+The following prescribed value $y$ defines the rule by $F(x)=y-1$.
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item For $p=16$ or $p<4$ set $y=t$ for even $p$ and $y=b$ for odd $p$.
+\item For even $4\le p<16$ take the largest integer at most $t$ congruent to $D_p$ modulo $16$, raising it to $b$ if necessary.
+\item For odd $4\le p<16$ take the smallest integer at least $b$ congruent to $D_p$ modulo $16$, lowering it to $t$ if necessary.
+\end{itemize}
+This is internal for every positive tuple, including tuples never encountered in the recursion.
+
+\begin{proof}[Proof of Theorem~\ref{th:bad}]
+Write $A_r=a_{178+r}$ and $R_r=\sqrt{r+400}$. For every $r\ge81$, with $p=r\bmod16$, we prove the invariant below.
+\begin{equation}\label{eq:track}
+\begin{aligned}
+ p\ge4&\quad\Longrightarrow\quad A_r\equiv D_p\pmod{16},\\
+ p\ \text{even}&\quad\Longrightarrow\quad A_r\ge 11+2R_r
+           \quad(26+2R_r\text{ if }p<4),\\
+ p\ \text{odd}&\quad\Longrightarrow\quad A_r\le R_r-1
+           \qquad(R_r-16\text{ if }p<4).
+\end{aligned}
+\end{equation}
+
+\emph{Finite start.}
+The following finite loops suffice to reproduce the check. They use the rule just defined with integer arithmetic. The comparisons to roots in \eqref{eq:track} use squares of nonnegative integers.
+\begin{quote}\small
+Initialize $a_1,\ldots,a_{178}$ to one. Apply these steps in order for $r=1,\ldots,178$.
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item Set $n=178+r$ and form $x_j=a_{n-a_{n-j}}$ for $j=1,\ldots,178$.
+\item Determine the fitting phases as above and use the suffix when the list is empty. Check that the resulting symbol is $16$ for $r<81$ and $r\bmod16$ otherwise.
+\item Set $a_n=y$. For $r\ge81$ check \eqref{eq:track}.
+\end{enumerate}
+\end{quote}
+All tests pass. For example $A_{80}=81$, $A_{81}=2$ and $A_{82}=82$. The files \texttt{SignalSeed} and \texttt{SignalStart} verify this finite part in the kernel. A short implementation is provided in \texttt{numeric/signals.py}. The tables used to verify this calculation do not enter the definition of $F$.
+
+\emph{Recognition in the infinite part.}
+Assume $r>178$ and the invariant up to $r-1$. We will use the crude bounds
+\[
+ a_n\le n-177\quad(n\ge178),\qquad 2a_n\le n+2\quad(n\ge1).
+\]
+The first follows by induction from the running maximum starting at $178$. It gives the second through $356$, using the initial conditions for $n<178$. For $n>356$ all delays are at least two, so the second bound propagates by internality.
+
+For a slot $j\in J$ put $h=r-j$, $B=A_h$, $u=r-B$. Then $h\ge82$ and $u\ge j-1\ge81$, with $r\le2u+180$. Both indices $h,u$ lie in the induction range. At each slot marked for phase $p=r\bmod16$, \eqref{eq:track} gives $B\equiv D_s$ and $u\equiv e\pmod{16}$. A high slot reads
+\[
+      A_u\ge11+2R_u\ge11+R_r,
+\]
+while a low one reads $A_u\le R_u-1\le R_r-1$. Thus the phase fits and is selected.
+
+\emph{Propagation.}
+Take a slot from the third array fact above. For even $p$, $h$ is odd and $B+1\le R_h\le R_r$. In particular $B^2\le u+400$, so
+\[
+       2(R_r-R_u)=\frac{2B}{R_r+R_u}\le1.
+\]
+At $u$ the phase is $0$ or $2$, giving $t\ge1+A_u\ge27+2R_u\ge26+2R_r$.
+
+For odd $p$, $h$ is even and $B\ge11+2R_h\ge51$. Since $j\le97$,
+\[
+   (B-1)^2\ge (B-11)^2+388\ge4(r+400).
+\]
+Consequently $B\ge 2R_r+1$, which implies $R_r-R_u\ge1$. The phase at $u$ is $1$ or $3$, so $b\le1+A_u\le R_r-16$.
+
+For even $p$ we also have $b\le R_r$ from a low slot. For odd $p$ we have $t\ge12+R_r$ from a high slot. Hence $t-b\ge15$ in either case. Rounding toward the interior costs at most $15$, and the prescribed residue is attained without clipping. This proves \eqref{eq:track} by induction. Since $r+400=n+222$ and $178$ is even, \eqref{eq:split} follows.
+\end{proof}
+
+\begin{center}
+\definecolor{evenblue}{RGB}{14,90,160}
+\definecolor{oddrust}{RGB}{186,76,32}
+\begin{tikzpicture}[x=1.14cm,y=0.82cm]
+\foreach \i in {1,2,3,4,5}{
+   \draw[black!12] (0,\i)--(10.41,\i);
+   \node[left] at (0,\i) {\small $\i$};
+}
+\foreach \xx/\lab in {0/259,2.41/500,4.91/750,7.41/1000,10.41/1300}{
+    \draw[black!42] (\xx,0)--(\xx,-.10);
+    \node[below] at (\xx,-.10) {\small $\lab$};
+}
+\draw[black!62] (0,5.4)--(0,0)--(10.41,0);
+\draw[black!60,dashed] (0,1.414214)--(10.41,1.414214);
+\node[left] at (0,5.83) {$a_n/\sqrt n$};
+\node[right] at (10.41,1.414214) {$\sqrt2$};
+\node[right] at (10.41,0) {$n$};
+\input{points.tex}
+\node[evenblue] at (4.9,5.22) {\small even indices};
+\node[oddrust] at (4.9,1.15) {\small odd indices};
+\end{tikzpicture}
+\parbox{0.92\linewidth}{\small\textbf{Figure 1.} All $1042$ terms of the construction from $259$ through $1300$, normalized by $\sqrt n$. The dashed line marks the only possible common limit. The separation for all future indices follows from \eqref{eq:track}.}
+\end{center}
+\newpage
+\section{Scope and formal verification}\label{sec:lean}
+The rule in Theorem~\ref{th:bad} is nonmonotone and depends on input order. Whether a symmetric internal rule can give $\lambda<\Lambda$ remains open here. Our conclusions concern the critical parameter only.
+
+\subsection*{Earlier results}
+Mantovanelli~\cite[Theorem 3.6]{M} proves the maximum case. His archive~\cite{Z} already gives the rank formula used in Corollary~\ref{cor:r}. The file \texttt{regression\_checks.py} (lines 40--46 and 72--109) tests it for order statistics, weighted quadratic means with zero weights and the even median. It also checks the shifted triangular tail for monotone threshold examples. The archive describes these finite checks as tests of results in a revised manuscript. We make no priority claim for these formulas.
+
+\subsection*{Formal verification}
+
+The declarations below belong to \texttt{Boundary}. Run \texttt{python verify.py boundary} with Lean 4.19.0 or \texttt{python verify.py critical} with Mathlib v4.19.0 for the real limits as well.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Declaration & Content\\ \hline
+\texttt{classify}, \texttt{single\_test}, \texttt{standard\_iff} & Widths, tests and shift formula\\
+\texttt{Offsets.realize}, \texttt{Ranks.rank\_law} & All shifts and the rank criterion\\
+\texttt{Barrier.growth}, \texttt{Speed.product} & Order bounds and \eqref{eq:product}\\
+\texttt{Anchor.frequent}, \texttt{Anchor.eventual} & Tail dichotomy\\
+\texttt{Anchor.decide\_blocks}, \texttt{Dips.pattern} & Reference test and recurring dips\\
+\texttt{Signal.separation\_at\_infinity} & The full integer counterexample\\
+\texttt{Speed.oscillatory} & Nonconvergence and product identity\\
+\hline
+\end{tabular}
+\end{center}
+For the shift construction the formal rule uses the first and last coordinates, which equal the extrema on all ordered inputs. The symmetric version follows by using the extrema instead, as in the proof. The extension to real maps and applications to particular quasi-arithmetic means are mathematical observations outside the formalization. Formal checking establishes the encoded results. Independent review of the exposition, scope and priority remains necessary.
+
+\subsection*{Contributions}
+Semen Melnikov organized this project and proposed comparing solutions of related problems. OpenAI Codex developed the mathematical arguments, searched for and verified the example, wrote the Lean proofs and computational code, and drafted and revised this note. The paired estimates in Section~\ref{sec:prod} were motivated by comparison arguments for a diluted Hofstadter problem \cite{DG}.
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{M} M. Mantovanelli, Averaged extensions of Golomb's triangular recursion: critical invariance and supercritical constraints, \href{https://arxiv.org/abs/2605.11250v2}{arXiv:2605.11250v2} (2026).
+\bibitem{Z} M. Mantovanelli, \emph{Exact-arithmetic experiments for averaged extensions of Golomb's triangular recursion}, version 1.1.0, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24544092}{doi:10.5281/zenodo.24544092}.
+\bibitem{DG} J. H. B. Deane and G. Gentile, A diluted version of the problem of the existence of the Hofstadter sequence, \emph{J. Difference Equ. Appl.} 31 (2025), 48--65. \href{https://arxiv.org/abs/2311.13854}{arXiv:2311.13854}.
+\end{thebibliography}}
+\end{document}

@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,includefoot,footskip=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact rows beyond the triangular regime},pdfauthor={Semen Melnikov (project organizer)},pdfsubject={Research note, version 1.0.0. Proofs and formalization by OpenAI Codex.}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Zp}{\mathbb Z_{>0}}
+\newcommand{\dd}{\delta}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\pagestyle{plain}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.5ex minus -.2ex}{1.0ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\definecolor{bluep}{HTML}{116979}
+\definecolor{amberp}{HTML}{BB622A}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\begin{document}
+\pdfbookmark[0]{Exact rows beyond the triangular regime}{title}
+\begin{center}
+  {\fontsize{14}{17}\selectfont\bfseries Exact rows beyond the triangular regime\par}
+  \vspace{8pt}
+  Semen Melnikov \quad (project organizer)\\[4pt]
+  {\small Research note, version 1.0.0 \quad 30 December 2026 \quad AI contributions in Section \ref{sec:lean}}
+\end{center}
+\begin{abstract}
+In an arithmetic average of $m\ge2$ branches, the first departure from Golomb's triangular solution occurs on the scale $n\asymp\dd^{-2}$ when the multiplier is $1+\dd$. We give each subsequent value up to the next rounding threshold, at $\dd^2 n=5/4+O_m(\dd)$. Alternating defects in rows of increasing length determine a positive proportion of strict decreases. For $m=3$ this proportion tends to $4/27$, even though the scaled heights converge to an increasing function. Outside three positions per row we obtain an exact formula for the fractional part of the unrounded update.
+\end{abstract}
+
+\section{A formula for each entry}
+
+For an integer $m\ge2$ and $0<\dd<1/(2m-1)$ take $a_1=\dots=a_m=1$ and
+\begin{equation}\label{eq:def}
+ A_n=\frac1m\sum_{j=1}^m a_{n-a_{n-j}},\qquad
+ a_n=1+\fl{(1+\dd) A_n}\qquad (n>m).
+\end{equation}
+All addresses must lie in $[1,n-1]$. At $\dd=0$ the value $h\ge2$ fills $h$ consecutive places starting at $m+h(h-1)/2$. For positive $\dd$ as above write
+\[
+ q=\lceil 1/\dd\rceil,\quad R=\lceil m/2\rceil,\quad
+ p_k=q+2k,\quad s_0=m+q(q-1)/2,\quad s_{k+1}=s_k+p_k .
+\]
+Call $[s_k,s_{k+1})$ row $k$. Offsets within each row start at zero. By Mantovanelli~\cite[Theorem 4.1]{M}, row $0$ still consists entirely of $q$'s. The first departure occurs at $s_1$, with $a_{s_1}=q+2$ in place of $q+1$. We determine the next $K$ complete rows, including this first discrepant position. Define
+\begin{equation}\label{eq:J}
+ K=\left\lceil\frac{2-\dd q}{2\dd}\right\rceil,\quad
+ \rho=\frac{(1+\dd)(m+R)-\dd qm}{2\dd m},\quad J=\lceil\rho\rceil-1 .
+\end{equation}
+
+\begin{theorem}\label{th:rows}
+The recursion is valid through $s_{K+1}-1$. For $0\le k<K$ put
+\[
+ L_{k+1}=\min(k,J),\qquad
+ e_{k+1}=1-\ind{k<\rho\le k+1/2}.
+\]
+At every offset $0\le r<p_{k+1}$ we have
+\begin{equation}\label{eq:dent}
+ a_{s_{k+1}+r}=p_{k+1}-D_{k+1}(r),\qquad
+ D_i(r)=
+ \begin{cases}
+  2 & r=2b+1,\quad 0\le b<L_i,\\
+  e_i & r=2L_i+1,\\
+  0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Set $L_0=e_0=0$. Except possibly at offsets $2L_k+1,2L_k+2,2L_k+3$ in row $k+1$, every entry read in \eqref{eq:def} equals $a_n-2$.
+\end{theorem}
+
+\newpage
+\section{How a row is read}
+In row $k+1$ take $p=p_k$, $s=s_k$, $\ell=L_k$, $u=L_{k+1}$ and $e=e_k$. We have $\ell\le u\le\ell+1$. If $u=\ell$ then $e_{k+1}=1$. Indeed the first step has $e_1=1$ since $\rho>R$, and any later equality requires $k>J$. To check the bound on $\rho$, use $\dd q<1+\dd$ and $2\dd m<1+\dd$ in \eqref{eq:J}.
+
+\begin{center}
+\begin{tikzpicture}[x=.49cm,y=.46cm]
+\foreach \row/\w/\ell/\eps in {1/13/0/1,2/15/1/1,3/17/2/1,4/19/3/1,5/21/4/0,6/23/4/1}{
+ \node[anchor=east,font=\small] at (-.7,-\row) {row $\row$};
+ \foreach \r in {0,...,22}{
+  \ifnum\r<\w
+   \pgfmathtruncatemacro{\dval}{mod(\r,2)==0?0:(\r<2*\ell?2:(\r==2*\ell+1?\eps:0))}
+   \ifnum\dval=0
+    \fill[bluep!9] (\r-.46,-\row-.45) rectangle (\r+.46,-\row+.45);
+    \node[bluep!75!black,font=\scriptsize] at (\r,-\row) {\w};
+   \else
+    \pgfmathtruncatemacro{\chip}{\w-\dval}
+    \ifnum\dval=2
+     \fill[bluep] (\r-.46,-\row-.45) rectangle (\r+.46,-\row+.45);
+    \else
+     \fill[amberp] (\r-.46,-\row-.45) rectangle (\r+.46,-\row+.45);
+    \fi
+    \node[white,font=\scriptsize\bfseries] at (\r,-\row) {\chip};
+   \fi
+  \fi}
+}
+\end{tikzpicture}
+\parbox{.94\linewidth}{\small\textbf{Figure 1.} Actual values for $m=3$ and $\dd=1/11$. Dark teal denotes a decrease by two, orange a decrease by one. Here $\rho=4.5$ and $J=4$. The unit decrease vanishes in row 5 and returns in row 6.}
+\end{center}
+
+Suppose row $k$ is known. Its predecessor at $s-1$ equals $p-z$, where $z=1$ for $k=0$ and $z=2$ otherwise. We shall check row $k+1$ by induction on the offset $r$. For $1\le j\le m$ the lag $a_{s+p+r-j}$ is $p+2-b_j$, with
+\[
+ b_j=\begin{cases}
+  2 & j>r,\\
+  D_{k+1}(r-j)&j\le r .
+ \end{cases}
+ \qquad
+ \text{Hence the address is }s+r-2+b_j.
+\]
+Indeed $q\ge2m$ and $u\le k$ give $2u+m+2\le p$, so the last $m$ positions of the old row are full. At $r=0$ all addresses are $s$. At $r=1$ the leftmost possible address is $s-1$. At $r=p,p+1$ every $b_j$ is zero by the same space bound. Thus every address is positive and in $[s-1,s+p-1]$.
+
+Write $T=\sum_{j=1}^m(p-a_{s+r-2+b_j})$, $W=\min(R,\ell+1)$ and $W'=\min(R,\ell+2)$. The complete list of sums follows from the lag offsets.
+\begin{equation}\label{eq:tally}
+\begin{array}{c|c}
+\text{offset }r & T\\ \hline
+ \text{odd},\ r<2\ell+1 &2m\\
+ 2\ell+1 & zW+e(m-W)\\
+ 2\ell+2 & e\,\ind{u=\ell}\\
+ 2\ell+3 & eW'\\
+ \text{remaining offsets} & 0 .
+\end{array}
+\end{equation}
+
+For even $r$, only $b_j=1$ can reach an odd offset. This requires $r-j=2u+1$, and reaches a nonzero old defect only for $u=\ell$, $j=1$, $r=2\ell+2$. For odd $r\le2\ell+1$, each odd $j\le r$ chooses offset $r-2$ and every other $j$ chooses $r$. There are $\min(R,(r+1)/2)$ such odd lags. At $r=2\ell+3$ these odd lags see $e$, and the others read past the old defects. This proves \eqref{eq:tally}.
+
+\newpage
+\section{The two rounding thresholds}
+
+\begin{proof}[Proof of Theorem~\ref{th:rows}]
+It remains to show that the sums in \eqref{eq:tally} give exactly the specified defects at the new step. The defect produced by the rule is
+\begin{equation}\label{eq:update}
+ p+2-\bigl(1+\fl{(1+\dd)(p-T/m)}\bigr)
+   =1-\fl{\dd p-(1+\dd)T/m}.
+\end{equation}
+We have $1\le\dd p<2$ since $k<K$. For $k=0$ the only nonzero sum in \eqref{eq:tally} is $T=1$ at $r=1$. Here
+\[
+ 0\le \dd q-(1+\dd)/m < 1 ,
+\]
+using $\dd q<1+\dd$ and $\dd(m-1)<1$. This gives the first row with precisely one unit defect.
+
+For $1\le k<K$ put $B=m(\dd p-1)/(1+\dd)$ and $C=m\dd p/(1+\dd)$. Since $\dd(p-2)\ge1$ and $0\le T\le2m$, the argument of the floor on the right of \eqref{eq:update} lies in $[-1,2)$. The produced defect is therefore
+\[
+ \begin{array}{c|ccc}
+ &T\le B & B<T\le C & C<T\\ \hline
+ \text{defect}&0&1&2 .
+ \end{array}
+\]
+We use two equivalences and two bounds.
+\begin{align}
+ C<m+R &\iff k<\rho,& B<R&\iff k+1/2<\rho ,\label{eq:cross}\\
+ C-m&<k,& B&<k+1/2 .\label{eq:small}
+\end{align}
+Indeed $C-m=m(\dd(q-1)-1+2\dd k)/(1+\dd)<k$. Also $B=C-m+m\dd/(1+\dd)$, giving \eqref{eq:small}. The equivalences follow by substitution. Always $0\le B<m$ and $m\le C<2m$.
+
+\smallskip
+\noindent\textbf{Growing part, $k<\rho$.}
+Here $\ell=k-1$, $u=k$ and $e=1$. At $r=2\ell+1$ we get $T=m+\min(R,k)>C$ by \eqref{eq:cross} and \eqref{eq:small}. Thus the old unit defect becomes a double defect. The next offset is full. At $2\ell+3$ we have $T=\min(R,k+1)\le C$, which exceeds $B$ exactly for $k+1/2<\rho$. This is precisely the test for the new unit defect.
+
+\smallskip
+\noindent\textbf{Stationary part, $k\ge\rho$.}
+Now $\ell=u=J$, $W=W'=R$ and $C\ge m+R$, $B\ge R$. At the first exceptional offset $m\le 2R+e(m-R)\le m+R$, since $2R\ge m$. The resulting defect is one. The next two sums are at most $R$ and produce no defect.
+
+At all other offsets the sum is $0$ or $2m$ and the new defect is respectively $0$ or $2$. Every inherited defect is between zero and two, so all reads there coincide. The preceding address calculation justifies the induction at each offset. The final entry in every new row is full, giving the required predecessor for the next row.
+\end{proof}
+
+\newpage
+\section{Strict decreases and fractional parts}
+
+Let $D(H)$ count the indices $n$ in rows $1,\ldots,H$ with $a_n<a_{n-1}$, for $1\le H\le K$. Write $c=R/(2m)$, $v_+=\max(v,0)$ and $F(u)=(u^2-(u-c)_+^2)/2$.
+
+\begin{corollary}\label{cor:count}
+With $b=(H-J)_+$ and $E=\ind{J<H,\ \rho\le J+1/2}$ we have
+\begin{equation}\label{eq:count}
+ D(H)=\frac{H(H+1)-b(b-1)}2-E,\qquad
+ \left|\dd^2D(H)-F(\dd H)\right|\le 2\dd .
+\end{equation}
+As $\dd\downarrow0$ the proportion of strict decreases among the $s_{K+1}-s_1$ indices tends to $2c(1-c)/3$. This limit is $4/27$ for three branches.
+\end{corollary}
+\begin{proof}
+Every nonzero defect is preceded by a full entry. Row $k+1$ contributes $\min(k,J)+1$ decreases, except that row $J+1$ may lose the unit defect. Summing gives \eqref{eq:count}. By \eqref{eq:J} we have $c<\dd\rho\le c+\dd$ and $|\dd J-c|\le\dd$. Put $u=\dd H$ and $v=\dd b$. Then $|v-(u-c)_+|\le\dd$, and $0\le v\le u\le1$. In
+\[
+ 2\dd^2D(H)=u^2-v^2+\dd(u+v)-2\dd^2 E
+\]
+replacing $v^2$ by $(u-c)_+^2$ costs at most $2\dd$, and the last two terms together have absolute value at most $2\dd$. Finally $\dd K\to 1/2$, $\dd q\to1$, $\dd^2(s_{K+1}-s_1)=\dd^2K(q+K+1)\to3/4$, and $F(1/2)=c(1-c)/2$.
+\end{proof}
+
+Define $f_n=\{(1+\dd)A_n\}$, the fractional part in \cite[eq.~(31)]{M}. Every regular offset of Theorem~\ref{th:rows} satisfies
+\begin{equation}\label{eq:frac}
+ f_n=\dd(a_n-2)-1,\qquad 1-f_n=2-\dd(a_n-2).
+\end{equation}
+Indeed $A_n=a_n-2$ while $\fl{(1+\dd)A_n}=a_n-1$. There are at most $3K$ exceptional positions. The limiting distribution of the fractional parts on this interval is explicit.
+
+\begin{corollary}\label{cor:frac}
+For every continuous $g:[0,1]\to\R$,
+\[
+ \lim_{\dd\downarrow0}
+ \frac{1}{s_{K+1}-s_1}\sum_{n=s_1}^{s_{K+1}-1}g(f_n)
+ =\frac23\int_0^1(1+v)g(v)\,dv .
+\]
+In particular the average of $1-f_n$ tends to $4/9$.
+\end{corollary}
+\begin{proof}
+At a regular position in row $k+1$, \eqref{eq:frac} differs from $v_k=\dd p_k-1\in[0,1)$ by at most $2\dd$. Uniform continuity allows replacement by $g(v_k)$, and the exceptional positions have vanishing relative frequency. The row weights are $p_k+2=(1+v_k+2\dd)/\dd$. The mesh is $2\dd$ and the two ends of the mesh approach zero and one. Taking the ratio of the two Riemann sums gives the claim.
+\end{proof}
+
+\newpage
+\section{Scale, scope and verification}\label{sec:lean}
+
+The first and last times here obey $\dd^2s_1=1/2+O_m(\dd)$ and $\dd^2s_{K+1}=5/4+O_m(\dd)$. Throughout these rows,
+\[
+ \dd a_n=2\sqrt{\dd^2 n-1/4}+O_m(\dd).
+\]
+To see this directly, write $s_{k+1}=s_1+k(q+k+1)$. Then $\dd^2s_{k+1}=1/4+(\dd p_k)^2/4+O_m(\dd)$ uniformly for $0\le k<K$. Across this row the change in scaled time is $O(\dd)$ and $p_k\le a_n\le p_k+2$. This gives the stated increasing profile despite the positive frequency of strict decreases.
+
+The restriction $\dd p_k<2$ is essential for the row update used here. If $\dd p_k\ge2$ then a full set of inputs equal to $p_k$ produces at least $p_k+3$. The theorem gives no survival claim for arbitrarily large times at fixed $\dd$. Its parameter range excludes $m=3,\dd=1/4$ in~\cite{OEIS}.
+
+For $m=3$ and $\dd=1/1000$ the rows cover indices $500\,503$ through $1\,251\,002$. They give $a_{800\,000}=1482$, matching Mantovanelli's table \cite{Z} (\texttt{near\_critical\_windows.csv}).
+
+\subsection*{Formal statements}
+Lean 4.19 checks the following statements.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{1pt}\setlength{\parskip}{1pt}
+\item \texttt{After.initial\_row} derives the critical row and its predecessor. The proof uses a clipped comparison operation and finitely many two-level test vectors.
+\item \texttt{Crossover.Post.exact\_rows} proves existence and the row formula for every solution of the original finite-sum recursion through the stated endpoint. The definitions include positivity and strict precedence of every address.
+\item \texttt{explicit\_length} and \texttt{unit\_iff} in \texttt{Limit/Switch.lean} identify the thresholds in \eqref{eq:J}. Theorems \texttt{count}, \texttt{density} and \texttt{last\_rows} give the finite identity in \eqref{eq:count}, its uniform bound and the bound at $K$. The special case \texttt{three} gives $|\dd^2D(K)-1/9|\le4\dd$ at $m=3$.
+\item \texttt{residual} in \texttt{Limit/Fraction.lean} proves \eqref{eq:frac}. For three branches, \texttt{proportion} bounds the error of the approximation $4/27$ by $10\dd$. The general limit and the Riemann sum in Corollary~\ref{cor:frac} are proved in this note.
+\end{itemize}
+
+As a cross-check, \texttt{numeric/post.py}, compares the formula with the recursion at 23,624,874 positions after departure over 8,903 trials (6,975 distinct parameter pairs).
+
+\subsection*{Contributions}
+Semen Melnikov organized the project and proposed comparing related recursions. OpenAI Codex developed the mathematical arguments, implemented the experiments and the Lean formalization, and drafted the text. This note has not been peer reviewed. We make no priority claim.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{M} M. Mantovanelli, Averaged extensions of Golomb's triangular recursion: critical invariance and supercritical constraints, \href{https://arxiv.org/abs/2605.11250v2}{arXiv:2605.11250v2} (2026).
+\bibitem{Z} M. Mantovanelli, \emph{Exact-arithmetic experiments for Averaged Extensions of Golomb's Triangular Recursion}, version 1.1.0, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24544092}{doi:10.5281/zenodo.24544092}.
+\bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, \href{https://oeis.org/A403125}{entry A403125}.
+\end{thebibliography}}
+\end{document}

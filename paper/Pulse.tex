@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,includefoot,footskip=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact frequencies after one error in averaged Golomb recursions},pdfauthor={Semen Melnikov (project organizer)},pdfsubject={Research note, version 1.0.0. Proofs and formalization by OpenAI Codex.}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Zp}{\mathbb Z_{>0}}
+\newcommand{\dd}{\delta}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\pagestyle{plain}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.5ex minus -.2ex}{1.0ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\begin{document}
+\pdfbookmark[0]{Exact frequencies after one error in averaged Golomb recursions}{title}
+\begin{center}
+  {\fontsize{14}{17}\selectfont\bfseries Exact frequencies after one error\\in averaged Golomb recursions\par}
+  \vspace{8pt}
+  Semen Melnikov \quad (project organizer)\\[4pt]
+  {\small Research note, version 1.0.0 \quad 30 December 2026}
+\end{center}
+\begin{abstract}
+In an averaged Golomb recursion with $m\ge2$ inputs, change one term in row $H\ge 2m+4$ by one unit in either direction. We prove that every $k\ge H+m$ still occurs exactly $k$ times. The threshold is sharp, and the sequence can decrease infinitely often. For one input, increasing just the fourth term adds one occurrence to every multiple of three from $9$ on. We also give a family of arbitrarily late changes with periodic excess counts. The main results have been verified in Lean 4. Section~\ref{sec:lean} details the role of OpenAI Codex.
+\end{abstract}
+
+\section{One change in a triangular sequence}
+For an integer $m\ge1$, start with $m$ ones and use
+\begin{equation}\label{eq:avg}
+ a_n=1+\fl{\frac1m\sum_{j=1}^m a_{n-a_{n-j}}}\qquad(n>m).
+\end{equation}
+Write $g^{(m)}$ for the unaltered sequence and $T_k=k(k+1)/2$. For $k\ge2$, row $k$ consists of $k$ copies of $k$, beginning at $B_k=m+T_{k-1}$ \cite[Theorem 3.2]{M}. These row boundaries stay fixed throughout the analysis for $m\ge2$.
+
+At one index $p>m$ prescribe $a_p=z$ with $1\le z\le p$ and follow \eqref{eq:avg} at every other step. Induction gives $1\le a_n\le n$, since each address lies between $1$ and $n-1$. Thus the sequence exists uniquely. Let $f(k)$ count all occurrences of $k$.
+
+\begin{theorem}\label{th:avg}
+Let $m\ge2$, $H\ge2m+4$ and $0\le r<H$ be integers. At $p=B_H+r$ set $z=H+\varepsilon$ for $\varepsilon\in\{-1,1\}$. Then
+\[
+ |a_n-g^{(m)}_n|\le1\quad(n\ge1),\qquad f(k)=k\quad(k\ge H+m).
+\]
+Increasing the last entry of row $H$ gives $f(H+m-1)=H+m$. Decreasing the second entry produces infinitely many indices $n$ with $a_{n+1}<a_n$.
+\end{theorem}
+
+For example, take $m=3$ and $H=10$. Raising term $57$ from $10$ to $11$ gives thirteen occurrences of $12$. Every $k\ge13$ occurs exactly $k$ times. The threshold $H+m$ is optimal uniformly in the sign and position. We do not claim that $2m+4$ is the least possible starting height.
+
+This addresses a specific stability question suggested by \cite[Section 6, question 5]{M}. The starting entries remain fixed. Other error sizes, repeated errors and general initial conditions require separate analysis.
+
+\paragraph{Idea of the proof.}
+A change can move along the rows or spread to a short interval. We track the offsets at which a row differs from its original value. Once successive rows lose and gain the same number of entries at each boundary, the counts recover. For one input a different pattern repeats, with a defect at regularly spaced positions.
+
+\newpage
+\section{How one row determines the next}
+In row $k=H+t$ write $u(i)=a_{B_k+i}-k$ for $0\le i<k$. Call deviations $-1,0,1$ low, ordinary and high, respectively. All intervals below contain integers and exclude the right endpoint. Define
+\[
+ x=r+t,\qquad h=H-r,\qquad C=\max(0,m+1-h).
+\]
+For $m=2$ put $b_t=0$ for all $t$. For $m\ge3$ put $b_0=0$ and use
+\[
+ b_{t+1}=\begin{cases}
+ m & b_t=m,\\
+ b_t+2 & 1\le b_t,\quad b_t+4\le m,\\
+ b_t+1 & \text{otherwise}.
+ \end{cases}
+\]
+\begin{lemma}\label{lem:profiles}
+Under the hypotheses of Theorem~\ref{th:avg}, the following table specifies all deviations in row $H+t$ for every $t\ge0$. All omitted offsets are ordinary.
+\end{lemma}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{clll}
+\hline
+$\varepsilon$ & Offset changed & Low offsets & High offsets\\
+\hline
+$-1$ & $r=0$ & $\{0\}$ & $\emptyset$\\
+$-1$ & $0<r<m$ & $[r,r+\min(t+1,m))$ & $\emptyset$\\
+$-1$ & $r\ge m$ & $\{x\}$ & $\emptyset$\\
+\hline
+$+1$ & $r=0$ & $\{1\}\cup[3,3+b_t)$ & $\{0\}$\\
+$+1$ & $0<r<m-1$ & $\emptyset$ & $\{r\}$ if $t=0$, else $\emptyset$\\
+$+1$ & $r\ge m-1$ & $[0,\min(t,C))$ & $\{x\}$\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{The address rule.}
+Write $v(i)$ for the proposed deviations in row $k+1$. At offset $0\le i\le k$ the delay for lag $1\le j\le m$ is $k+D_j$, where
+\[
+ D_j=\begin{cases}
+ u(k+i-j)&j>i,\\
+ 1+v(i-j)&j\le i.
+ \end{cases}
+\]
+Since $B_{k+1}=B_k+k$, the term read is at offset $s=i-D_j$ from $B_k$. We measure each sample relative to $k$. It equals $u(s)$ within the old row. At $s=-1$ it is the preceding row's last deviation minus one, and at $s=k$ it is $1+v(0)$. These exhaust the possibilities by $k\ge2m+3$ and the ranges of $i,j$.
+
+At each unforced offset it suffices to show that all samples are $v(i)$ or $v(i)+1$, with at least one equal to $v(i)$. The floor of their average is then $v(i)$. We may use earlier values of $v$ by induction on $i$.
+
+\paragraph{The first affected row.}
+Take $k=H-1$ with $u=0$. A forced low can make a later lag read $s=i$ instead of $i-1$. At $i=k$ this can give a sample of $1$, but another lag reads zero since $m\ge2$. A forced high can give $s=i-2$. This reads a low only at $i=1$ when $r=0$, producing $v(1)=-1$. That low is too early to affect the last offset. All other unforced offsets are ordinary, proving the table for $t=0$.
+
+\newpage
+\section{Propagation of the deviations}
+Assume the table holds through row $k=H+t$. We verify the proposed next row using the address rule. Each reference to a lag $j$ concerns a sample at the current offset $i$.
+
+\paragraph{Decreasing an entry with $r<m$.}
+Let $L$ be the length of the low interval starting at $r$. The last $m$ old offsets are ordinary, since $r+L\le2m-1$. The possible reads are $i$ and $i-1$, and the low interval is too far from the end to cause a read at $k$. Before $r$ all samples are zero. At $r$ lag $m$ reads $r$. Inside the interval, after its first entry, lag $1$ reads $i$ because the preceding new entry is low. Thus every offset in this interval remains low.
+
+At $i=r+L$ the interval grows if $r>0$ and $L<m$. In that case lag $L+1$ uses the ordinary new entry at $r-1$ and reads $i-1$. If $r=0$ or $L=m$, all available new lags are low and every lag reads $i$. This gives exactly the lengths in the table. Beyond this position all samples are zero.
+
+\paragraph{Decreasing an entry with $r\ge m$.}
+Now the old low is at $x\ge m$. For $i<m$ a lag in the old row could read $i+1$ only if $x\ge k-m\ge m+4$, so it cannot reach $x$. All these new entries are ordinary. From $i=m$ through $x$ the lags read $i-1$, and at $i=x+1$ they all read the old low.
+
+Thereafter the reads are $i-1$ or $i$. Only a lag using the new low can reach $s=k$, giving sample $1$. Some other lag reads $i-1$ and gives zero. Hence the low moves exactly one place to the right.
+
+\paragraph{Increasing an entry with $0<r<m-1$.}
+The last $m$ old entries are ordinary. If the previous new entries are ordinary, the reads are $i$ for $j>i$ and $i-1$ otherwise. Only $i=r,r+1$ can sample the old high. At both offsets $0<i<m$, so both kinds of lag occur and one reads zero. Thus the new row is ordinary throughout, as are all subsequent rows.
+
+\paragraph{Increasing an entry with $r\ge m-1$.}
+Let $b=\min(t,C)$ and $c=\min(t+1,C)$. The old high is at $x=k-h$ and $x\ge m-1+c$. Indeed if $c>0$ then $r\ge H-m$ and $c\le t+1$. The old final $m$ entries contain no low.
+
+For $i<c$ all preceding new entries are low. All lags read $i$ except lag $i+h$, when available, which reads $i-1$ via the old high. At $i=0$ a read at $-1$ gives $-1$ or $0$, the latter only when $h=1$ and $t>0$. If $i<b$, some lag reads the low at $i$ since $m\ge2$. If $i=b<c$, then $i+h\le m$ and this lag reads the last old low, or reads $-1$ when $b=t=0$. Thus the first $c$ entries are low.
+
+For $c\le i\le x$ the reads are $i$ and $i-1$. At $i=c=b$, all reads are $i$ since $c=C$ and $i+h>m$. At $i\ge b+1$ both reads avoid old lows. Lag $1$ gives zero throughout this range. Indeed it reads $i-1$ for $i>c$, and $i$ at $i=c$, where $c<x$. At $i=x+1$ all $m$ preceding new entries are ordinary, so every lag reads $x$. Later reads are $i-1$ or $i-2$. Only at $i=x+2$ can a lag still read the high, and then lag $2$ gives zero. This proves the last line of the table.
+
+\newpage
+\paragraph{Increasing the first entry.}
+Put $b=b_t$. The last $m$ old entries are ordinary, so lags $j>i$ read $i$. A lag in the new row reads $i-2$, $i$ or $i-1$ according as it uses a high, low or ordinary entry. At $i=0$ all samples are high. At $i=1$ lag $1$ reads $-1$ and the others read $1$, all giving low samples. At $i=2$ lag $1$ reads the ordinary entry at $2$, and lag $2$ reads the high at $0$. The result is ordinary.
+
+At $i=3$, lag $3$ reads the old low at $1$ if $m\ge3$. When $m=2$, both reads are ordinary and all later offsets remain ordinary. Suppose $m\ge3$. If $b=0$, the only new low after offset $1$ is at $3$, as all reads from $i=4$ on have offset at least $2$ and are ordinary.
+
+If $b\ge1$, lag $1$ reads the old low at $i$ for $4\le i\le b+2$. At $i=b+3$ we extend the low interval if $b<m$, because lag $b+1$ uses the ordinary entry at $2$ and reads $i-1$. If $b=m$, all lags use lows and read $i$. At $i=b+4$ the only possible read of a low is via lag $i$, which uses the high at $0$ and reads $b+2$. Thus a second extension occurs precisely when $b+4\le m$. All later reads are ordinary. In particular no lag at the last offset can use a new low since $k\ge2m+4$. This is the recursion for $b_t$, completing the proof of Lemma~\ref{lem:profiles}.\hfill\qedsymbol
+
+\section{Counting across three rows}
+\begin{proof}[Proof of Theorem~\ref{th:avg}]
+The table gives the pointwise bound. Let $P_t,N_t$ count high and low offsets in row $H+t$. For $t>0$ the only rows contributing to $f(H+t)$ are the preceding, current and following rows. Hence
+\begin{equation}\label{eq:mass}
+ f(H+t)=H+t+P_{t-1}-P_t+N_{t+1}-N_t .
+\end{equation}
+The high count is constant from $t=1$ on. The low count is constant from $t=m$ on since $C\le m$ and, for $m\ge3$, $b_t$ grows by at least one until it reaches $m$. Thus \eqref{eq:mass} gives recovery for $t\ge m$. Increasing the last entry gives $P_t=1$ and $N_t=\min(t,m)$, so $t=m-1$ gives one extra occurrence. Decreasing the second entry makes every row $k\ge H$ begin with $k,k-1$.
+\end{proof}
+
+
+
+\paragraph{Example.}
+Return to the increase at $p=57$ with $m=3$, $H=10$ and $r=9$. Here $C=3$. The high entry stays at the right edge, while a low prefix grows to length three. Reading rows from left to right gives
+\[
+\begin{array}{cl}
+\text{Row}&\text{Entries, with multiplicities in parentheses}\\[2pt]
+10 &10\ (9),\quad 11\ (1)\\
+11 &10\ (1),\quad 11\ (9),\quad 12\ (1)\\
+12 &11\ (2),\quad 12\ (9),\quad 13\ (1)\\
+13 &12\ (3),\quad 13\ (9),\quad 14\ (1)\\
+14 &13\ (3),\quad 14\ (10),\quad 15\ (1).
+\end{array}
+\]
+The value $12$ occurs $1+9+3=13$ times. The same sum counts $13$, whose frequency has therefore recovered even though the row pattern still differs from the original one.
+
+\newpage
+\section{Persistent excess counts with one input}
+When $m=1$, the recurrence away from the changed index becomes
+\begin{equation}\label{eq:g}
+ a_1=1,\qquad a_n=1+a_{n-a_{n-1}}\quad(n\ge2,\ n\ne p).
+\end{equation}
+Write $g=g^{(1)}$, so $g_n=k$ on $T_{k-1}<n\le T_k$. A small change can now alter the frequency of infinitely many values, even when the sequence remains close to $g$.
+
+\begin{theorem}\label{th:small}
+For $p=z=4$, one has $|a_n-g_n|\le2$ for all $n$, while for every $k\ge7$,
+\[
+ f(k)=
+ \begin{cases}
+  k+1,& k\equiv0\pmod3,\\
+  k,&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{theorem}\label{th:late}
+Let $2\le d\le H-2$. At $p=T_H-1$ replace $H$ by $H-d$. Then $g_n-d\le a_n\le g_n+1$ for every $n$. For every $k\ge H$,
+\begin{equation}\label{eq:late}
+ f(k)=
+ \begin{cases}
+   k+1,&k\equiv H-1\pmod{d+1},\\
+   k,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+With $d=2$ the second construction works after any prescribed index by taking $H$ large enough. In both theorems $f(k)/k\to1$ and $a_n/\sqrt{2n}\to1$ by the estimates above.
+
+\section{A repeating pattern read from the right}
+Fix $d\ge2$ and $s\ge3$. Mark positions $s,s+(d+1),s+2(d+1),\ldots$ and define
+\[
+ D(0)=d,\qquad
+ D(j)=
+ \begin{cases}
+  1,&j\text{ marked},\\
+  0,&j\text{ unmarked}
+ \end{cases}
+ \quad (j>0).
+\]
+For example, when $d=2$ and $s=3$, the first ten defects are
+\[
+ 2,0,0,1,0,0,1,0,0,1.
+\]
+We will read a row from its right endpoint, subtracting these defects from the row height. For this part of the proof the endpoints may shift relative to the triangular numbers. The width of row $k$ will still be $k$.
+
+The following identities control the change from one row to the next.
+\begin{align}
+  D(j+1)&\le j,\qquad D(j-D(j+1))=D(j) &&(j\ge0),\label{eq:read}\\
+  D(k-d-1)&=D(k) &&(k>s,\ k\ge d+2).\label{eq:cycle}
+\end{align}
+Indeed, if $j+1$ is marked then $j\ge2$ and $j,j-1$ are positive and unmarked, since successive marks are at least three apart. If $j+1$ is unmarked, \eqref{eq:read} is immediate. The second identity follows by moving one period back from a mark after the first.
+
+\newpage
+\begin{lemma}\label{lem:row}
+Let $k>s$, $k\ge d+2$, and $E\ge k$. Suppose the $k$ entries ending at $E$ satisfy
+\begin{equation}\label{eq:row}
+                a_{E-j}=k-D(j)\qquad(0\le j<k).
+\end{equation}
+If \eqref{eq:g} is followed after $E$, then the next $k+1$ entries satisfy the same formula with $E'=E+k+1$ and $k$ replaced by $k+1$.
+\end{lemma}
+\begin{proof}
+At $E+1$ the previous value is $k-d$. The read is at $E-(k-d-1)$, so \eqref{eq:cycle} gives $a_{E+1}=k+1-D(k)$. This is the first position of the next row.
+
+Now descend from $j=k-1$ to $0$, so that $a_{E'-j-1}=k+1-D(j+1)$ is known. The address for $E'-j$ is
+\[
+ E'-j-(k+1-D(j+1))=E-(j-D(j+1)).
+\]
+By \eqref{eq:read} the offset lies in $[0,k-1]$ and has defect $D(j)$. Thus $a_{E'-j}=k+1-D(j)$.
+\end{proof}
+
+\begin{lemma}\label{lem:counts}
+Suppose \eqref{eq:row} holds at a row $K>s$, $K\ge d+2$, all entries before this row are less than $K$, and all later steps use \eqref{eq:g}. For every $k\ge K$, the frequency $f(k)$ is $k+1$ if $k$ is marked and $k$ otherwise.
+\end{lemma}
+\begin{proof}
+Let $b(j)$ count the marks from $1$ to $j$. Lemma~\ref{lem:row} supplies all rows from $K$ on. A given $k\ge K$ can occur only in rows $k$, $k+1$ and $k+d$. Row $k$ gives $k-1-b(k-1)$ entries, row $k+1$ gives $b(k)$, and the final entry of row $k+d$ gives one. Their sum is $k+b(k)-b(k-1)$.
+\end{proof}
+
+\section{Starting the pattern and bounding the error}
+\begin{proof}[Proof of Theorem~\ref{th:small}]
+The single change at index $4$ gives the following initial segment, split just before position $14$.
+\[
+  1,2,2,4,2,5,3,3,6,5,6,6,4
+  \quad\big|\quad 6,7,7,6,7,7,5.
+\]
+Every entry before the bar is less than $7$. Read the last seven numbers from right to left. Subtracting them from $7$ gives
+\[
+                         2,0,0,1,0,0,1 .
+\]
+This is \eqref{eq:row} with $d=2$, $s=3$, $K=7$ and $E=20=T_7-8$. Thus all rows $k\ge7$ end at $T_k-8$. Lemma~\ref{lem:counts} gives precisely the claimed frequency.
+
+The first $20$ values can be compared directly to $g$, and $a_{21}=8$, $g_{21}=6$. For $n>21$ let $g_n=k$, so $k\ge7$. Since $n\le T_k\le T_{k+1}-8$, this position is in the shifted row $k$ or $k+1$. Its value lies between $k-2$ and $k+1$, proving the pointwise bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:late}]
+All entries before $p$ agree with $g$. Consider the $H$ terms beginning at $T_{H-1}$ and ending at $T_H-1$. Their values are
+\[
+                 H-1,\quad \underbrace{H,\ldots,H}_{H-2},\quad H-d .
+\]
+Only the leftmost position has a unit defect. Thus \eqref{eq:row} holds with $K=H$, $s=H-1$ and $E=T_H-1$. All entries before this row are less than $H$. Lemma~\ref{lem:counts} now gives \eqref{eq:late}.
+
+Later rows $k$ end at $T_k-1$. At every position in such a row except its first, $g_n=k$ and $k-d\le a_n\le k$. At its first position $g_n=k-1$ and $a_n$ is $k-1$ or $k$. This gives the two pointwise inequalities. With $d=2$ we may take $H$ arbitrarily large, so the first change can be made after any specified index.
+\end{proof}
+
+\newpage
+\section{Comparison with earlier work}
+\paragraph{Two ways to reach the same tail.}
+Let $S$ be the example of Theorem~\ref{th:small} and $L$ the example of Theorem~\ref{th:late} with $(H,d)=(4,2)$. Then
+\[
+ S(n)=L(n+7)\qquad(n\ge9).
+\]
+Indeed, the five entries starting at $9$ in $S$ and $16$ in $L$ are $6,5,6,6,4$. In both sequences row $7$ has the same pattern with $d=2$ and $s=3$. The row ends at $20$ and $27$, respectively. Lemma~\ref{lem:row} propagates the equality. Thus different changes can yield equivalent tails under translation.
+
+\paragraph{Scope and priority.}
+A change at a single step can also be viewed as an initial segment ending with the altered entry. Sunohara and Tanny~\cite{ST} study the solution space of the same one-input recursion. The family studied by Sunohara, Tanny and Verberne~\cite{STV} includes this recursion for $s=0$, $j=\lambda=1$. The full texts of these two papers were unavailable for comparison. In particular, overlap with the one-input constructions, possibly up to translation, remains unresolved.
+
+Isgur, Kuznetsov and Tanny~\cite[Theorem 4.1]{IKT} give a related frequency law supported on one congruence class. Here all sufficiently large integers occur, with an excess on one class. The single change also fits the additive forcing framework of Deane and Gentile~\cite{DG}. Theorem~\ref{th:avg} concerns the arithmetic mean in \cite{M} with a prescribed late change. We found no matching recovery threshold in the sources reviewed through 30 December 2026. We make no claim of priority.
+
+\section{Formal verification and contributions}\label{sec:lean}
+From the source root, run \texttt{python verify.py unit} and \texttt{python verify.py pulse} with Lean 4.19.0. These proofs use no external Lean library. The predicate \texttt{Pulse.Frequency} fixes the count on every sufficiently long prefix.
+
+In the \texttt{UnitCase} namespace, \texttt{unit} includes existence, the pointwise bound, the row profiles and eventual exact counts. See also \texttt{exact\_count}, \texttt{sharp} and \texttt{infinitely\_many\_drops}. In \texttt{Pulse}, see \texttt{unit}, \texttt{general}, \texttt{arbitrarily\_late}, \texttt{unit\_close} and \texttt{close}. The shifted-tail comparison and the asymptotic observations are deductions in the text.
+
+Semen Melnikov organized the project and proposed comparing related recursions. OpenAI Codex found the examples, developed the proofs, formalized them in Lean and wrote this note.
+
+{\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{DG} J. H. B. Deane and G. Gentile, Some subsets of set $F$ in the diluted Hofstadter problem, \href{https://arxiv.org/abs/2509.17764}{arXiv:2509.17764} (2025).
+\bibitem{IKT} A. Isgur, V. Kuznetsov and S. M. Tanny, A combinatorial approach for solving certain nested recursions with non-slow solutions, \href{https://arxiv.org/abs/1202.0276}{arXiv:1202.0276} (2012).
+\bibitem{M} M. Mantovanelli, Averaged extensions of Golomb's triangular recursion: critical invariance and supercritical constraints, \href{https://arxiv.org/abs/2605.11250v2}{arXiv:2605.11250v2} (2026).
+\bibitem{ST} M. Sunohara and S. Tanny, On the solution space of the Golomb recursion, \href{https://doi.org/10.1080/10236198.2018.1471471}{J. Difference Equ. Appl. \textbf{24} (2018), 1273--1294}.
+\bibitem{STV} M. Sunohara, S. Tanny and Y. Verberne, A combinatorial approach for constructing non-monotonic solutions to the generalized Golomb recursion, \href{https://doi.org/10.1080/10236198.2019.1582648}{J. Difference Equ. Appl. \textbf{25} (2019), 481--503}.
+\end{thebibliography}}
+\end{document}

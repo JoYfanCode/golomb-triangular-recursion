@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,includefoot,footskip=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The crossover in averaged triangular recursions},pdfauthor={Semen Melnikov (project organizer)},pdfsubject={Research note, version 1.0.0. Proofs and formalization by OpenAI Codex.}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Zp}{\mathbb Z_{>0}}
+\newcommand{\dd}{\delta}
+\newcommand{\R}{\mathbb R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\pagestyle{plain}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.0ex plus -.5ex minus -.2ex}{1.0ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\begin{document}
+\pdfbookmark[0]{The crossover in averaged triangular recursions}{title}
+\begin{center}
+  {\fontsize{14}{17}\selectfont\bfseries The crossover in averaged triangular recursions\par}
+  \vspace{8pt}
+  Semen Melnikov \quad (project organizer)\\[4pt]
+  {\small Research note, version 1.0.0 \quad 30 December 2026 \quad AI contributions in Section \ref{sec:lean}}
+\end{center}
+\begin{abstract}
+For the slightly supercritical arithmetic recursion, the first departure from the critical solution occurs at time of order $\dd^{-2}$. We identify the orbit at and beyond this scale. In the variables $t=\dd^2 n$ and $x=\dd a_n$ the limit is the inverse of the integral of $s/(1+\fl{s})$. On bounded time intervals the error in the original integer height is uniformly bounded. We prove validity for at least order $\dd^{-4}\log(1/\dd)$ steps. We also show that $x-t-\tfrac12\log t$ tends to half the Euler--Mascheroni constant when $t\to\infty$ and $\dd t\to0$. The estimates are uniform over a class of internal means. Lean~4 verifies the main estimates.
+\end{abstract}
+
+\section{The question and the result}
+Fix $m\in\Zp$. For positive integer inputs let $M$ be a real-valued mean. We assume
+\[
+  \min_j x_j\le M(x_1,\ldots,x_m)\le \max_j x_j
+\]
+and require $M(x)\le M(y)$ whenever $x$ and $y$ are both nondecreasing tuples with $x_j\le y_j$ for every $j$. For $\dd>0$ start with $a_1=\cdots=a_m=1$ and set
+\begin{equation}\label{eq:def}
+  a_n=1+\fl{(1+\dd)\,M\big((a_{n-a_{n-j}})_{j=1}^m\big)}
+  \qquad(n>m).
+\end{equation}
+An orbit is defined through $N$ if every address used up to that point lies in $[1,n-1]$ at step $n$. There is no prescribed value at zero or at negative indices.
+
+For the arithmetic mean, Mantovanelli \cite[Theorem 4.1]{M} proves agreement with the critical orbit up to, but excluding, $m+h(h+1)/2$, where $h=\lceil1/\dd\rceil$ and $0<\dd<1/(2m-1)$. The scaled departure time tends to $1/2$. The heuristic in \cite[Section 4.2]{M} retains a rounding term. Question 3 in \cite[Section 6]{M} asks what happens on this scale and whether logarithmic corrections appear.
+
+Define $g(x)=1+\fl{x}$ for $x\ge0$. Write
+\begin{equation}\label{eq:phi}
+  \Phi(x)=\int_0^x\frac{s}{g(s)}\,ds,\qquad
+  \Psi=\Phi^{-1},\qquad t_n=\dd^2n,\qquad x_n=\dd a_n .
+\end{equation}
+The integrand is positive away from zero and is at least $1/2$ for $s\ge1$. Thus $\Phi$ maps $[0,\infty)$ continuously and strictly increasingly onto itself.
+
+\begin{theorem}\label{th:main}
+There are positive constants $\varepsilon_m,C_m$ depending only on $m$ such that, if $0<\dd\le\varepsilon_m$ and $\dd^4 n\le 10^{-12}$, then \eqref{eq:def} is defined through $n$ and
+\begin{equation}\label{eq:main}
+       |x_n-\Psi(t_n)|\le C_m\bigl(\dd(1+t_n)+(\dd t_n)^2\bigr).
+\end{equation}
+This holds simultaneously for all means satisfying the two stated assumptions.
+\end{theorem}
+
+\newpage
+\section{Consequences and the form of the profile}
+For each fixed $B>0$, all $1\le n\le B\dd^{-2}$ lie in the theorem's range once $\dd$ is small enough. Consequently
+\begin{equation}\label{eq:compact}
+      a_n=\dd^{-1}\Psi(\dd^2 n)+O_{m,B}(1)
+      \qquad(1\le n\le B\dd^{-2}).
+\end{equation}
+The order of the uniform height error is optimal on \emph{every} interval $0<A<B$ of scaled time. See the rounding bound in Section~\ref{sec:sharp}.
+
+Let $H_k=\sum_{i=1}^k 1/i$, with $H_0=0$. Each unit interval contributes $1-1/(2i)$ to $\Phi(i)$ at its right endpoint $i$. Thus
+\begin{align}
+  u_k&=\Phi(k)=k-\tfrac12 H_k,\label{eq:node}\\
+  \Phi(x)&=u_k+\frac{x^2-k^2}{2(k+1)}
+        &&(k\le x\le k+1),\nonumber\\
+  \Psi(t)&=\sqrt{k^2+2(k+1)(t-u_k)}
+        &&(u_k\le t\le u_{k+1}).\label{eq:inverse}
+\end{align}
+In particular $\Psi(t)=\sqrt{2t}$ up to $t=1/2$. The next two transitions occur at $5/4$ and $25/12$. The derivative jumps at every positive $u_k$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.86cm,y=.73cm]
+\definecolor{bluep}{RGB}{20,82,132}
+\definecolor{amberp}{RGB}{168,78,25}
+\foreach \x in {1,...,6}{
+ \draw[gray!18] (\x,0)--(\x,7.6);
+ \node[below,font=\small] at (\x,0){\x};}
+\foreach \y in {2,4,6}{
+ \draw[gray!18] (0,\y)--(6,\y);
+ \node[left,font=\small] at (0,\y){\y};}
+\draw[->] (0,0)--(6.3,0) node[right]{$t$};
+\draw[->] (0,0)--(0,7.95) node[above]{$x$};
+\draw[gray,densely dashed,thick] (0,0)--(6,6);
+\draw[amberp,thick,dashed] plot[smooth,domain=0:3.4641,samples=60] ({\x*\x/2},\x);
+\input{curve.tex}
+\node[bluep,fill=white,inner sep=2pt] at (3.85,6.32){$\Psi(t)$};
+\node[gray!80!black,fill=white,inner sep=2pt] at (5.64,4.78){$t$};
+\node[amberp,fill=white,inner sep=2pt] at (4.38,2.25){$\sqrt{2t}$};
+\end{tikzpicture}
+\parbox{.93\linewidth}{\small\textbf{Figure 1.} Inverse clock from \eqref{eq:inverse}, with dots at the integer heights. The broken curves show the critical approximation and the line of slope one.}
+\end{center}
+
+\begin{corollary}\label{cor:joint}
+Write $t=\dd^2n$. If $t\to\infty$ and $\dd^2 t\to0$, then $a_n/(\dd n)\to1$. If $t\to\infty$ and $\dd t\to0$, then
+\[
+        \dd a_n=t+\tfrac12\log t+\tfrac12\gamma+o(1),
+\]
+where $\gamma$ is the Euler--Mascheroni constant.
+\end{corollary}
+
+Both statements concern a joint limit. They give no guarantee of an infinite orbit for a fixed $\dd>0$. Theorem~\ref{th:long} extends the guarantee of existence. The arithmetic case $m=3,\ \dd=1/4$ in \cite{OEIS} remains outside the scope of the small-parameter estimate.
+
+\newpage
+\section{The initial range and a chain of integer levels}
+
+\begin{lemma}\label{lem:opening}
+Uniformly over the stated means and $0<t_n\le1/4$, for all sufficiently small $\dd$ we have a legal orbit with
+\[
+   x_n=\sqrt{2t_n}+O_m(\dd),\qquad \Phi(x_n)=t_n+O_m(\dd).
+\]
+\end{lemma}
+\begin{proof}
+First replace the integer operator $\fl{(1+\dd)M}$ by its minimum with the largest input. Call the resulting sequence $b_n$. The capped operator is internal, so induction gives $1\le b_n\le n$ and all addresses are legal. We claim the increments are $0$ or $1$. This holds up to $m+1$. If it holds up to $n$, then the change in each address from row $n$ to row $n+1$ is $1-(b_{n+1-j}-b_{n-j})$, hence nonnegative. The input tuples are nondecreasing in $j$, and the second dominates the first. The capped operator therefore gives $b_{n+1}\ge b_n$. Its upper bound gives $b_{n+1}\le b_n+1$.
+
+Every level is attained, since an eventual constant $k$ would eventually give only inputs $k$, forcing $k+1$. Let $\tau_k$ be the first index at level $k$. For $k\ge2$ its block has length at most $k$. Otherwise at $\tau_k+k$ all delays are at most $k$, and every input is at least $k$. For $k>m$ the length is exactly $k$. At $n=\tau_k+r$ with $0\le r<k$, every delay is at least $r+1$. Indeed, if $n-j<\tau_k$, slow growth gives $b_{n-j}\ge k-j+r\ge r+1$, and otherwise the assertion is immediate. Thus all inputs precede $\tau_k$ and $b_n\le k$.
+
+Since $\tau_2=m+1$, summation gives $\tau_k=k(k-1)/2+O(m^2+1)$ for $k>m$, and hence $b_n=\sqrt{2n}+O_m(1)$ for all $n$. In the stated range $\dd b_n\le1/\sqrt2+O_m(\dd)<1$. All previous inputs are then below $1/\dd$. Their scaled mean $(1+\dd)M$ has floor at most the largest input, so the cap was inactive. The claim follows from $\Phi(x)=x^2/2$ for $0\le x\le1$.
+\end{proof}
+
+\subsection*{Two bounds on a single chain}
+Take $Z=16\fl{1/(64\dd)}$ and $S=\tau_Z$. Throughout the remaining proof take $\dd\le10^{-6}$ small enough that $\dd m\le1/64$, $Z>m$ and
+\[
+  1/8\le\dd Z\le1/4,\qquad
+  \dd^2 S\le1/16,\qquad
+  |(\dd Z)^2/2-\dd^2S|\le\dd.
+\]
+These follow from the formula for $\tau_Z$. By Lemma~\ref{lem:opening} and its proof, $a_n=Z$ on $[S,S+Z)$ and $a_{S+Z}=Z+1$. Define
+\begin{equation}\label{eq:rungs}
+ z_0=Z,\quad z_{i+1}=z_i+g(\dd z_i),\qquad U_0=S,\quad U_{i+1}=U_i+z_i .
+\end{equation}
+The height update is the single-delay record rule tested in \cite{Z} (\texttt{test\_single\_delay\_records}). For multiple inputs we use it to bound the orbit from both sides. The $U_i$ need not be first hitting times.
+
+\begin{lemma}\label{lem:trap}
+Suppose $z_{i+1}-z_i+m\le Z+1$ for every $i<R$. Then the orbit is defined through $U_R$. At each $S\le n\le U_R$ there exist $k,r\ge0$ such that
+\begin{equation}\label{eq:trap}
+      z_k\le a_n\le z_r,\qquad n+Z+2\le U_{k+2},\qquad U_r\le n .
+\end{equation}
+\end{lemma}
+
+\newpage
+\begin{proof}
+On $[S,U_1)$ use $k=r=0$, since $U_2=S+2Z+1$. At $U_1$ use $k=r=1$. Suppose $U_1<n\le U_R$ and apply strong induction. For $1\le j\le m$ write $b=a_{n-j}$ and $\ell=n-b$. The lag time $n-j$ is at least $S$. Use an upper witness $k$ for $b$, so $b\le z_k$ and $U_k\le n-j<U_R$. If $k=0$, then $\ell\ge S$. Otherwise $S+z_k\le U_k+1$ by induction from $k=1$, since each increment of $z$ is at most $Z$ up to $R$. Again $S\le\ell<n$.
+
+To propagate the upper bound, now take a \emph{lower} witness $k$ for $b$ and an upper witness $r$ for $a_\ell$. If $k<r$ then $r<R$ and
+\[
+  U_{k+1}+z_{k+1}=U_{k+2}\ge n-j+Z+2
+      \ge U_{k+1}+z_k-m+Z+2 ,
+\]
+contradicting the increment bound. Thus $b\ge z_k\ge z_r$, so $n\ge U_r+z_r=U_{r+1}$.
+
+For the other direction take an \emph{upper} witness $k$ for $b$ and a lower witness $r$ for $a_\ell$. If $k\ge r+3$ then
+\[
+  n-b+Z+2\le U_{r+2}\le U_{k-1}=U_k-z_{k-1}\le n-j-z_{k-1}.
+\]
+This would give $z_k-z_{k-1}\ge Z+2+j$. Hence $k\le r+2$ and $n+Z+2\le U_{r+2}+z_{r+2}=U_{r+3}$. Applying the upper argument to the largest input and the lower argument to the smallest, the internality of $M$ and \eqref{eq:rungs} give the two witnesses for $a_n$.
+\end{proof}
+
+\subsection*{How far the comparison holds}
+Let $s_n=\dd^3 n$ and $Y_n=\dd^2 a_n$. Use $X_i=\dd z_i$, $W_i=\dd X_i$ and $v_i=s_{U_i}$ for the chain. Write $B_i=W_i-v_i$. Directly from \eqref{eq:rungs},
+\[
+ v_{i+1}-v_i=\dd W_i,\qquad
+ B_{i+1}-B_i=\dd^2(g(X_i)-X_i)\in(0,\dd^2].
+\]
+Since $W_0\ge\dd/8$ and $v_0\le\dd/16$, we have $0\le B_i$. Also $X_i\ge1/8$ implies $g(X_i)\le9X_i$. Summing the increments of $W_i$ gives
+\begin{equation}\label{eq:coarse}
+        v_i\le W_i\le \dd/4+9v_i.
+\end{equation}
+Choose the first $R$ with $v_R\ge1/256$. Then $v_R\le1/256+\dd$, since $W_{R-1}<1$. For $i<R$,
+\[
+ \dd(z_{i+1}-z_i+m)\le W_i+\dd+\dd m \le \dd Z+\dd .
+\]
+Thus Lemma~\ref{lem:trap} applies throughout $s_n\le1/256$ for $n\ge S$. The smaller indices are already covered by Lemma~\ref{lem:opening}.
+
+The input heights in \eqref{eq:def} need not agree. At a constant input $a$ the scaled output is exactly
+\[
+  \dd(1+\fl{(1+\dd)a})=G(\dd a),
+  \qquad G(y)=y+\dd g(y).
+\]
+Since $M$ is internal, the actual output lies between the least and greatest of the individual $G(y)$ over its scaled input heights $y$. This elementary observation lets us keep the rounding term throughout the argument.
+
+\newpage
+\section{The inverse clock on the chain}
+
+\begin{lemma}\label{lem:clocks}
+Put $D(x)=\Phi(x)+\dd g(x)$. Both $\Phi$ and $D$ are increasing. For $y\ge0$,
+\begin{equation}\label{eq:clocks}
+   \Phi(G(y))\le\Phi(y)+\dd y+\dd^2g(y),\qquad
+   D(G(y))\ge D(y)+\dd y .
+\end{equation}
+For $0\le b\le x\le y$ we have
+\begin{equation}\label{eq:slope}
+    \frac{b}{b+1}(y-x)\le\Phi(y)-\Phi(x)\le y-x,
+    \qquad \Phi(x)\le x\le 2\Phi(x)+1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $v=G(y)$ and $p=g(y)\le q=g(v)$. Bounding the denominator in \eqref{eq:phi} at either end gives
+\[
+   \frac{v^2-y^2}{2q}\le\Phi(v)-\Phi(y)\le\frac{v^2-y^2}{2p}.
+\]
+The right side equals $\dd y+\dd^2p/2$. The left side is at least $\dd yp/q$. Adding $\dd(q-p)$ to this lower bound gives at least $\dd y$, since $(q-p)(q-y)\ge0$. This proves \eqref{eq:clocks}, including steps across one or more jumps of $g$. For \eqref{eq:slope} integrate $s/(s+1)\le s/g(s)\le1$ and use $s/g(s)\ge1/2$ above $1$.
+\end{proof}
+
+Apply \eqref{eq:clocks} at $y=X_i$. Then $G(y)=X_{i+1}$, $\dd y=\dd^2(U_{i+1}-U_i)$ and $\dd^2g(y)=\dd(X_{i+1}-X_i)$. Thus \emph{both} errors telescope, giving
+\begin{equation}\label{eq:telescope}
+   \Phi(X_i)\le\dd^2 U_i+\dd(1+X_i),\qquad
+   \dd^2 U_i\le D(X_i)+\dd.
+\end{equation}
+For $S\le n\le U_R$ use the witnesses in \eqref{eq:trap}. Put $t=t_n$. By \eqref{eq:coarse}, $X_k\le x_n\le X_r\le1/4+9t$. Also $n\le U_k+z_k+z_{k+1}$ and $X_{k+1}\le2X_k+1$. Hence
+\[
+  \Phi(x_n)-t\le\dd(1+X_r),\qquad
+  t-\Phi(x_n)\le\dd(1+g(X_k)+X_k+X_{k+1}).
+\]
+Since $x_n\ge1/8$ and $t\ge\dd^2S\ge1/256$, \eqref{eq:slope} implies
+\begin{equation}\label{eq:cubic}
+       |x_n-\Psi(t)|=O\bigl(\dd(1+t)\bigr).
+\end{equation}
+Indeed $\Psi(t)\ge\Psi(1/256)>1/16$, so the inverse has bounded slope on the interval used here. Together with Lemma~\ref{lem:opening} this proves \eqref{eq:main} through $s_n\le1/256$.
+
+\subsection*{One translation valid on a whole interval}
+Set $B=B_R$, which lies in $[0,1/16]$ by \eqref{eq:coarse}. We claim that
+\begin{equation}\label{eq:strip}
+       |Y_n-s_n-B|\le10\dd
+       \qquad(1/512\le s_n\le1/256).
+\end{equation}
+Indeed $r\le R$ and $Y_n\le W_r\le s_n+B$. If $k\ge R$, the reverse bound follows immediately. Otherwise $W_k,W_{k+1}\le1/16$ by \eqref{eq:coarse}, whence $v_k\ge s_n-\dd\ge1/1024$. Each tick from $k$ to $R$ has $v_{i+1}-v_i\ge\dd/1024$, so $R-k\le8/\dd$. Therefore $B_k\ge B-8\dd$ and $Y_n\ge W_k\ge s_n+B-9\dd$, proving \eqref{eq:strip}.
+
+\newpage
+\section{Extending the estimate to fourth order}
+We propagate the translated comparison \eqref{eq:strip} before returning to $\Psi$. Put $s=s_n$, $a=1/1024$, $K=10^9$ and
+\[
+  x=s-a,\qquad v=K\dd x,\qquad E(s)=K\dd x^2(1+10v).
+\]
+On $1/512\le s$ and $\dd s\le10^{-12}$, $0<v\le10^{-3}$, $v\ge1000\dd$, and
+\[
+      10\dd\le E(s)\le \min\{s/256,2K\dd s^2\}.
+\]
+We prove $|Y_n-s_n-B|\le E(s_n)$ and legality throughout this interval by strong induction. Equation \eqref{eq:strip} gives the start. Suppose $s>1/256$. For each $1\le j\le m$ let $y=Y_{n-j}$, $h=\dd y$. Since $s-s_{n-j}\le\dd^2$ and $E$ is increasing, the induction hypothesis gives
+\[
+   s-\dd^2-E(s)\le y\le s+1/16+E(s),\qquad
+   |s+B-y|\le E(s)+\dd^2.
+\]
+Using $\dd^2\le a/2$ and $E(s)\le2xv$ yields
+\begin{equation}\label{eq:lag}
+      \dd\{x(1-2v)+a/2\}\le h\le100\dd x.
+\end{equation}
+Thus the read at $\ell=n-a_{n-j}$ has $s_\ell=s-h\in[s/2,s)$, in particular $\ell\ge1$ and $s_\ell\ge1/512$.
+
+The inequality that pays for the propagation is
+\begin{equation}\label{eq:gain}
+    E(s)-E(s-h)\ge2\dd E(s)+\dd^2(2s+3).
+\end{equation}
+To see this, expand the left side and divide by $K\dd h$. The result is
+\[
+   x(2+30v)-h(1+30v)+10K\dd h^2\ \ge\ x(2+29v)
+\]
+because $h\le xv/10$. For $v\le10^{-3}$ we have $(1-2v)(2+29v)\ge2(1+10v)$ and $Kxa\ge2x+4$. Multiplying by the lower bound on $K\dd h$ from \eqref{eq:lag} proves \eqref{eq:gain}.
+
+Since $(1+\dd)(s-h+B)-(s+B)=\dd(s+B-y)-\dd^2 y$, every read satisfies
+\[
+ \big|(1+\dd)Y_\ell-(s+B)\big|+\dd^2
+ \le (1+\dd) E(s-h)+\dd E(s)+\dd^2(2s+3)\le E(s).
+\]
+Here $y\le 2s+1$ and we used monotonicity of $E$. Internality and rounding put $Y_n$ between $(1+\dd)\min_\ell Y_\ell$ and $(1+\dd)\max_\ell Y_\ell+\dd^2$. This gives the induction step and proves
+\begin{equation}\label{eq:translate}
+  |Y_n-s_n-B|\le 2K\dd s_n^2
+  \qquad(1/512\le s_n,\quad \dd s_n\le10^{-12}).
+\end{equation}
+
+\newpage
+\section{Returning to the original profile}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:main}]
+Only the case $s_n>1/256$ remains. Let $p=\lceil1/(512\dd^3)\rceil$ and set $u=t_p$, $t=t_n$. We have $1/512\le s_p\le1/256$ and $1\le u\le t$. Apply \eqref{eq:translate} at $p$ and $n$, subtract and divide by $\dd$. The same $B$ occurs in both estimates and cancels. We obtain
+\[
+  |(x_n-t)-(x_p-u)|\le 4K(\dd t)^2.
+\]
+By \eqref{eq:cubic}, $|x_p-\Psi(u)|=O(\dd u)$. The harmonic sum bounds in the lemma below give
+\[
+  |(\Psi(t)-t)-(\Psi(u)-u)|\le 6+\tfrac12\log(t/u)
+       \le 6+256\dd t = O(\dd t).
+\]
+Here $|\Psi(w)-w-\tfrac12\log w|\le 3$ for $w\ge1$ follows from \eqref{eq:sandwich} using $\fl{\Psi(w)}\le2w$ and $\fl{\Psi(w)}\ge w/2$. Combining these estimates proves \eqref{eq:main}.
+\end{proof}
+
+\begin{lemma}\label{lem:euler}
+For $t\ge1$,
+\begin{equation}\label{eq:euler}
+   \left|\Psi(t)-t-\frac{\log t}{2}-\frac{\gamma}{2}\right|
+         \le \frac{3+(\log t)/4}{t}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $x=\Psi(t)$ and $k=\fl{x}$. Since $\Phi(x)\le x$, we have $k\ge1$. The function $2(x-\Phi(x))$ is nondecreasing. By \eqref{eq:node},
+\begin{equation}\label{eq:sandwich}
+  \gamma+\log k \le H_k\le 2(x-t)\le H_{k+1}
+                   \le\gamma+\log(k+2).
+\end{equation}
+Here the outer bounds follow by comparing the harmonic sum with the logarithmic integral, or from the monotone sequences $H_j-\log(j+1)$ and $H_j-\log j$ tending to $\gamma$.
+
+The inequality $u_k\ge k/2$ gives $k\le2t$. Using $H_{k+1}\le1+\log(k+1)$, we obtain $x-t\le3+(\log t)/2$. Since $\log v\le v-1$ for $v>0$,
+\[
+    t\log((k+2)/t)\le k+2-t\le5+(\log t)/2 .
+\]
+Also $t<k+1$ gives $t\log(t/k)\le t/k\le2$. Inserting both bounds in \eqref{eq:sandwich} proves \eqref{eq:euler}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:joint}]
+Both regimes imply $\dd^4n=\dd^2 t\to0$, so Theorem~\ref{th:main} applies eventually. Combining \eqref{eq:main} and \eqref{eq:euler} for $t\ge1$ gives
+\begin{equation}\label{eq:both}
+    \left|\dd a_n-t-\frac{\log t+\gamma}{2}\right|
+      \le C_m\big(2\dd t+(\dd t)^2\big)+\frac{3+(\log t)/4}{t}.
+\end{equation}
+Divide by $t$ for the first assertion. For the second, the right side already tends to zero.
+\end{proof}
+
+\newpage
+\section{Two limits on the accuracy of the approximation}\label{sec:sharp}
+
+\subsection*{A rounding bound away from the origin}
+Fix $0<A<B$. For all sufficiently small $\dd$ there exists $n$ with $A\le\dd^2n\le B$ such that
+\[
+  \inf_{z\in\mathbb Z}\left|z-\frac{\Psi(\dd^2n)}{\dd}\right|
+       \ge\frac12-\frac{(A+1)\dd}{2A}.
+\]
+Indeed set $L=\Psi(A)$, $U=\Psi(B)$. Take $\dd\le A/(A+1)$, $2\dd\le U-L$, and $x=\dd(\fl{L/\dd}+3/2)$. Then $x$ is at least $\dd/2$ from both endpoints of $[L,U]$. On this interval $\Phi$ increases at rate at least $A/(A+1)$, since $L\ge A$. Rounding $\Phi(x)/\dd^2$ to the nearest integer therefore gives an admissible $n$ with $|\Psi(\dd^2 n)-x|\le\dd^2(A+1)/(2A)$. Now $x/\dd$ is a half-integer. This proves the bound, formalized for $z\ge0$ in \texttt{Limit/Sharp.lean}.
+
+
+\subsection*{Why bounded cubic time is insufficient for the constant term}
+Fix any $m$ and any $j\in\{1,\ldots,m\}$. The projection $M(x)=x_j$ satisfies both of our assumptions. For this mean and every sufficiently small $\dd$ we claim that there is a positive integer $n$ such that
+\begin{equation}\label{eq:gap}
+     2/5\le\dd^3 n\le2,\qquad
+     |x_n-\Psi(t_n)|\ge1/2-\dd^2 .
+\end{equation}
+In particular the error in the expansion with constant term $\gamma/2$ can exceed $2/5$ even when $t_n$ tends to infinity and $\dd t_n$ stays bounded.
+
+By induction on $n$, every $x_n$ belongs to the single sequence $b_0=\dd$, $b_{i+1}=G(b_i)$. This sequence grows by at least $\dd$ per step. Choose the first $k$ with $\dd b_k\ge1$. Since $g(b)\le b+1$,
+\[
+   \dd b_k \le 1+\dd+\dd^2,\qquad b_{k+1}-b_k\ge1 .
+\]
+Let $u=b_k+1/2$ and let $n$ be the nearest integer to $\Phi(u)/\dd^2$. Then $1\le \dd u\le1+4\dd$. From $(u-1)/2\le\Phi(u)\le u$ we obtain $2/5\le \dd^3n\le2$ for small $\dd$. Theorem~\ref{th:main} ensures existence through $n$. As $u,\Psi(t_n)\ge1$, \eqref{eq:slope} gives $|\Psi(t_n)-u|\le\dd^2$. No member of the sequence $b_i$ is closer to $u$ than $1/2$. This proves \eqref{eq:gap}. The assertion on the constant term follows by \eqref{eq:euler}.
+
+This example establishes a limitation for a theorem uniform over our class of means. For the arithmetic mean with $m>1$, whether the constant term persists at positive cubic time is a separate question.
+
+\newpage
+\section{A longer interval of existence}
+
+The height estimate provides an initial interval for a second induction proving validity beyond the reach of the approximation itself.
+
+\begin{theorem}\label{th:long}
+For all sufficiently small $\dd>0$ depending only on $m$, write $H=\log(1/\dd)$. All addresses in \eqref{eq:def} remain valid through each index $n$ satisfying
+\begin{equation}\label{eq:longer}
+             4\cdot10^{12}\dd^4n\le \bigl(H+\log(H/32)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $c=1/(2\cdot10^{12}\dd)$. Take $\dd$ small enough for Theorem~\ref{th:main} to apply on its stated interval, $H\ge32$, $c\ge1$ and $m\dd^3\le c$. Write
+\[
+ s_i=\dd^3i,\qquad z_i=2s_i/c,\qquad y_i=\dd^2 a_i,\qquad S=H+\log(H/32).
+\]
+We prove that all addresses are valid through $z_i\le S$ and that
+\begin{equation}\label{eq:ind}
+       c/2\le y_i,\qquad y_i+\dd\le 8c e^{z_i}
+       \qquad(c\le s_i,\ z_i\le S).
+\end{equation}
+For $s_i\le 2c$ the inequality $\dd^4 i\le10^{-12}$ already gives validity. When $c\le s_i\le2c$, \eqref{eq:translate} yields
+\[
+  |y_i-s_i-B|\le 2K\dd s_i^2\le s_i/500.
+\]
+Together with $0\le B\le 1/16$, this gives \eqref{eq:ind} on $[c,2c]$.
+
+Suppose $s_n>2c$ and the assertions hold at all earlier indices. All $s_{n-j}$ are at least $c$. Since $32\dd e^S=H\le S$ and $e^z/z$ increases for $z\ge1$, each lag obeys
+\[
+             \dd y_{n-j}\le 8c\dd e^{z_n}\le c z_n/4=s_n/2.
+\]
+At the address $i=n-a_{n-j}$ we have
+\[
+ s_i=s_n-\dd y_{n-j}\ge s_n/2>c,\qquad z_i\le z_n-\dd .
+\]
+Thus $1\le i<n$ and the induction bounds apply to every entry read. The internal mean and rounding give $y_n\ge(1+\dd)\min_i y_i\ge c/2$ and
+\[
+ y_n+\dd\le (1+\dd)\max_i(y_i+\dd)
+          \le (1+\dd)\,8c e^{z_n-\dd}\le8c e^{z_n},
+\]
+where the extrema are over the $m$ addresses. This completes the induction.
+\end{proof}
+
+The proof is formalized in \texttt{Crossover.Quartic.main}. It uses only the internal bounds for the mean during the extra interval. The interval grows by a logarithmic factor as $\dd\downarrow0$. The argument stops short of an infinite orbit for any fixed supercritical multiplier.
+
+\newpage
+\section{A distributional consequence for arithmetic means}\label{sec:frac}
+In the notation of \cite[eq.~(31)]{M} let $S_n$ be the sum of the $m$ inputs, $f_n=\{(1+\dd)S_n/m\}$, and $\eta_n=1-f_n$. Braces denote fractional parts. Choose an index uniformly from $m<n\le \fl{T/\dd^2}$ and set
+\[
+  F_{\dd,T}(z)=\Pr(\{m f_n\}<z),\qquad 0\le z\le1 .
+\]
+This measures the distribution of $f_n$ modulo $1/m$. For $m>1$ it does not determine the distribution over the whole unit interval.
+
+\begin{proposition}\label{prop:frac}
+Put $X=\Psi(T)$, $k=\fl X$ and
+\[
+  R(X,z)=\int_k^X \big(\mathbf 1_{\{m x\}<z}-z\big)\frac{x}{k+1}\,dx .
+\]
+For sufficiently small $\dd$ and $1\le T\le 1/\dd$, uniformly in $z$,
+\begin{equation}\label{eq:distribution}
+ F_{\dd,T}(z)=z-\frac{H_k}{2mT}z(1-z)+\frac{R(X,z)}T+O_m(\dd T).
+\end{equation}
+In particular the distribution tends to uniform if $T\to\infty$ and $\dd T\to0$. If also $\dd T^2=o(\log T)$ then uniformly in $z$,
+\[
+  \frac{T}{\log T}\bigl(F_{\dd,T}(z)-z\bigr)\ \longrightarrow\
+       -\frac{z(1-z)}{2m}.
+\]
+\end{proposition}
+\begin{proof}
+Since $S_n$ is an integer,
+\[
+    \{m f_n\}=\{\dd S_n\}
+         =\left\{\frac{m\dd(a_n-\eta_n)}{1+\dd}\right\}.
+\]
+Theorem~\ref{th:main} applies since $\dd^4n\le\dd$. It shows that the circular distance from $\{m\Psi(t_n)\}$ is $O_m(\dd T)$, using $0<\eta_n\le1$ and $\Psi(T)\le2T+1$.
+
+For any arc of the unit circle, its inverse image under $t\mapsto\{m\Psi(t)\}$ on $[0,T]$ is a union of $O_m(T)$ intervals. Replacing the fraction of grid points in these intervals by their normalized length costs $O_m(\dd^2)$, including the omitted initial indices. A circular neighborhood of radius $\epsilon$ about either endpoint has inverse image of normalized length $O_m(\epsilon)$. Indeed, substituting $t=\Phi(x)$ gives a density bounded by one, and in each unit interval of $x$ the relevant set has length at most $2\epsilon$. Hence
+\[
+  F_{\dd,T}(z)-z=
+   \frac1T\int_0^X(\mathbf 1_{\{m x\}<z}-z)\frac{x}{1+\fl x}\,dx+O_m(\dd T).
+\]
+On each complete interval write $x=j+r$. The term containing $j$ cancels and
+\[
+  \int_0^1 r(\mathbf 1_{\{m r\}<z}-z)\,dr
+     =\sum_{b=0}^{m-1}\frac{(b+z)^2-b^2}{2m^2}-\frac z2=-\frac{z(1-z)}{2m}.
+\]
+Sum with weights $1/(j+1)$. The final integral contributes $R(X,z)$, of absolute value at most one. Since $T\le X\le2T+1$, we have $H_k=\log T+O(1)$. This proves both limits.
+\end{proof}
+
+\newpage
+\section{Numerical checks and formalization}\label{sec:lean}
+
+\subsection*{A numerical illustration}
+Fix $m=3$, $M$ the arithmetic mean, $\dd=1/q$, and $n=6q^2$. The recurrence is evaluated with integer arithmetic. For $S$ the sum of the three inputs, its step is $1+\fl{(q+1)S/(3q)}$. The predicted height at $t=6$ is $\Psi(6)=\sqrt{1881/35}\simeq 7.330952$ by \eqref{eq:inverse}.
+
+\begin{center}
+\begin{tabular}{r r r c c}
+\hline
+$q$ & $n$ & $a_n$ & $a_n/q$ & $|a_n/q-\Psi(6)|$\\
+\hline
+\input table.tex
+\hline
+\end{tabular}
+\end{center}
+
+The examples illustrate the convergence. The proof does not use them.
+
+\subsection*{How the Lean statements match the formulas}
+With Lean and Mathlib 4.19.0, \texttt{Crossover.Problem} specifies \eqref{eq:def} for the arithmetic mean, its initial block and both strict address conditions. In this namespace \texttt{audit} verifies the internal representation and \texttt{three} specializes the step to $1+\fl{5S/12}$.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+\texttt{main} & \eqref{eq:compact} for the arithmetic mean\\
+\texttt{breakpoint}, \texttt{inverse\_formula} & \eqref{eq:node} and \eqref{eq:inverse}\\
+\texttt{Quartic.profile\_all} & Theorem~\ref{th:main}, including all stated means\\
+\texttt{Late.precise}, \texttt{Quartic.unified} & \eqref{eq:euler} and the estimate for $t\ge1$\\
+\texttt{Quartic.ratio}, \texttt{Quartic.euler} & Corollary~\ref{cor:joint} in epsilon form for arithmetic means\\
+\texttt{Quartic.Gaps.obstruction} & The projection example \eqref{eq:gap}\\
+\texttt{Quartic.main} & Theorem~\ref{th:long} for arithmetic and general means\\
+\hline
+\end{tabular}
+\end{center}
+
+For $t\le1$ the formal proof uses an integer potential, $\sum_{r=1}^a\fl{r/g(\dd r)}$, with a piecewise linear allowance. From $t=1$ it uses the chain and the translated bounds of Sections~3 to 5. The file \texttt{Limit/Means.lean} encodes the assumptions on $M$. Proposition~\ref{prop:frac} is an unformalized consequence. This note has not been peer reviewed. We make no priority claim.
+
+\subsection*{Contributions}
+Semen Melnikov organized the project and proposed comparing related recursions. OpenAI Codex developed the proofs, ran the experiments, implemented the Lean formalization and drafted the text. We started from \cite{OEIS}. Paired bounds for a diluted Hofstadter problem \cite{DG} informed our approach.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{M} M. Mantovanelli, Averaged extensions of Golomb's triangular recursion: critical invariance and supercritical constraints, \href{https://arxiv.org/abs/2605.11250v2}{arXiv:2605.11250v2} (2026).
+\bibitem{Z} M. Mantovanelli, \emph{Exact-arithmetic experiments for Averaged Extensions of Golomb's Triangular Recursion}, version 1.1.0, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24544092}{doi:10.5281/zenodo.24544092}.
+\bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, \href{https://oeis.org/A403125}{entry A403125}.
+\bibitem{DG} J. H. B. Deane and G. Gentile, A diluted version of the problem of the existence of the Hofstadter sequence, \emph{J. Difference Equ. Appl.} 31 (2025), 48--65. \href{https://arxiv.org/abs/2311.13854}{arXiv:2311.13854}.
+\end{thebibliography}}
+\end{document}

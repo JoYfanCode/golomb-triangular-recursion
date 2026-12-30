@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this version. Semen Melnikov organized the project. See the contribution statement in the README for the role of AI."
+title: "Averaged extensions of Golomb's triangular recursion"
+authors:
+  - family-names: "Melnikov"
+    given-names: "Semen"
+    alias: "JoYfanCode"
+    website: "https://github.com/JoYfanCode"
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/JoYfanCode/golomb-triangular-recursion"
+url: "https://github.com/JoYfanCode/golomb-triangular-recursion/releases/tag/v1.0.0"
+abstract: >-
+  Lean 4 proofs, numerical checks and four research notes on averaged extensions
+  of Golomb's triangular recursion. The notes study the near-critical crossover,
+  exact rows after the first departure, critical block laws and oscillations,
+  and frequencies after a single perturbation. These results address specific
+  cases of questions raised by Marco Mantovanelli. Global existence for OEIS
+  A403125 remains unresolved here. Semen Melnikov directed the project.
+  OpenAI Codex agents developed the proofs, code and exposition.
+  The notes have not been peer reviewed and no priority claim is made.
+keywords:
+  - nested recurrences
+  - Golomb recursion
+  - asymptotics
+  - perturbations
+  - formal verification
+  - Lean 4
