@@ -1,0 +1,11 @@
+_build/
+.lake/
+__pycache__/
+*.olean
+*.ilean
+*.dll
+*.exe
+*.pyc
+*.log
+*.aux
+*.out

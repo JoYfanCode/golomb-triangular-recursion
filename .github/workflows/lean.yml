@@ -1,0 +1,38 @@
+name: Check proofs
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.19.0
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - name: Fetch the pinned Mathlib dependencies
+        run: |
+          mapfile -t imports < <(awk '/^import Mathlib[.]/ {print $2}' Limit/*.lean | sort -u)
+          git clone --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          cd "$RUNNER_TEMP/mathlib"
+          test "$(git rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get "${imports[@]}"
+      - name: Verify the formal proofs
+        run: python3 -u verify.py all --mathlib "$RUNNER_TEMP/mathlib"
+      - name: Reproduce finite checks
+        run: |
+          python3 numeric/crossover.py | diff -u evidence/cross.csv -
+          python3 numeric/post.py --full
+          python3 numeric/signals.py > "$RUNNER_TEMP/signals.txt"
+          tail -n 1 "$RUNNER_TEMP/signals.txt"
+          python3 numeric/unit.py | diff -u evidence/unit-check.txt -

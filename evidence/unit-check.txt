@@ -1,0 +1,3 @@
+All positions, both signs with m=2..16: 3600 experiments, 2076200 positions
+Including selected positions for m=17,23,37,48,64: 3710 experiments, 2661906 positions
+Predicted rows, adjacent inputs, eventual counts and the sharpness witness all agree.

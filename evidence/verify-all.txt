@@ -1,0 +1,725 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Boundary/Core
+'Boundary.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Solution.unique' depends on axioms: [propext, Quot.sound]
+Boundary/Stairs
+'Boundary.stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Blocks
+'Boundary.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Regular.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Tail
+'Boundary.Regular.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Probe
+'Boundary.single_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.standard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Envelope
+'Boundary.Barrier.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Growth
+'Boundary.Barrier.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Dips
+'Boundary.Dips.symmetric' depends on axioms: [propext, Quot.sound]
+'Boundary.Dips.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Dips.example_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Anchor
+'Boundary.Anchor.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Anchor.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Anchor.iff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Capture
+'Boundary.Anchor.slow_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Anchor.rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Anchor.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Dichotomy
+'Boundary.Anchor.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Anchor.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Offsets
+'Boundary.Offsets.front' depends on axioms: [propext, Quot.sound]
+'Boundary.Offsets.at_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Realize
+'Boundary.Offsets.at_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Offsets.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Recognition
+'Boundary.Anchor.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Anchor.decide_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Ranks
+'Boundary.Ranks.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Ranks.exact_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Ranks.rank_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Signal
+'Boundary.Signal.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/SignalBound
+'Boundary.Signal.high_read' depends on axioms: [propext, Quot.sound]
+'Boundary.Signal.low_read' depends on axioms: [propext, Quot.sound]
+'Boundary.Signal.separation' depends on axioms: [propext, Quot.sound]
+Boundary/SignalRule
+'Boundary.Signal.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.from_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.from_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/SignalSeed
+'Boundary.Signal.equations' depends on axioms: [propext, Quot.sound]
+'Boundary.Signal.initial_track' does not depend on any axioms
+'Boundary.Signal.conflicts' depends on axioms: [propext, Quot.sound]
+Boundary/SignalStart
+'Boundary.Signal.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/SignalRead
+'Boundary.Signal.rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.decode_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/SignalTail
+Boundary.Signal.separation_at_infinity :
+  ∃ F,
+    Internal F ∧
+      (∃ a, Solution F a) ∧
+        ∀ (a : Nat → Nat),
+          Solution F a → ∀ (n : Nat), 259 ≤ n → (n % 2 = 0 → 4 * n ≤ a n * a n) ∧ (n % 2 = 1 → a n * a n ≤ n + 222)
+'Boundary.Signal.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Signal.separation_at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Potential
+'Cross.triangle' depends on axioms: [propext, Quot.sound]
+'Cross.steep' depends on axioms: [propext, Quot.sound]
+Cross/Shift
+'Cross.upper_increment' depends on axioms: [propext, Quot.sound]
+'Cross.lower_increment' depends on axioms: [propext, Quot.sound]
+Cross/Budget
+'Cross.error_pay' depends on axioms: [propext, Quot.sound]
+'Cross.Window.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Propagate
+'Cross.Fits.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Early
+'Cross.early_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Shadow
+'Cross.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Crossover
+Cross.crossover {m L A T : Nat} {g : Nat → Nat} {F : Op m} (w : Window m L A T) (h : Rate L g) (f : Pinched F g)
+  (u : Isotone F) :
+  LegalTo F (seq F) (T * (L * L)) ∧
+    ∀ (n : Nat),
+      1 ≤ n →
+        n ≤ T * (L * L) →
+          seq F n ≤ A * L ∧ P g (seq F n) ≤ n + 256 * (A * 2 ^ T) * L ∧ n ≤ P g (seq F n) + 256 * (A * 2 ^ T) * L
+'Cross.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Arithmetic
+'Cross.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.rational' depends on axioms: [propext, Quot.sound]
+'Cross.rat_exact' depends on axioms: [propext]
+'Cross.Legality.unique' depends on axioms: [propext, Quot.sound]
+Cross/Rungs
+'Cross.Rungs.Chain.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.Rungs.Chain.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.Rungs.Chain.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Trap
+'Cross.Rungs.Chain.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.Rungs.Chain.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Anchor
+'Cross.Rungs.init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.Rungs.exists_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pulse/Core
+'Pulse.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.Law.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.Law.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.Frequency.unique' depends on axioms: [propext, Quot.sound]
+Pulse/Repeats
+'Pulse.progress' depends on axioms: [propext, Quot.sound]
+'Pulse.spread' depends on axioms: [propext, Quot.sound]
+'Pulse.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pulse/Counts
+'Pulse.row_count' depends on axioms: [propext, Quot.sound]
+'Pulse.one_more' depends on axioms: [propext, Quot.sound]
+'Pulse.eventual_count' depends on axioms: [propext, Quot.sound]
+Pulse/Tail
+'Pulse.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pulse/Clean
+'Pulse.stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pulse/Down
+Pulse.general {d H : Nat} (dd : 2 ≤ d) (u : d + 2 ≤ H) :
+  (∃ a, Law a (pulse H) (H - d)) ∧
+    ∀ (a : Nat → Nat),
+      Law a (pulse H) (H - d) →
+        next a (pulse H) = a (pulse H) + d ∧
+          ∀ (k : Nat),
+            H ≤ k →
+              Frequency a k (k + if (k - (H - 1)) % (d + 1) = 0 then 1 else 0) ∧
+                a (tri k - 1) + d = k ∧ a (tri k - 2) = k
+Pulse.arbitrarily_late (N : Nat) :
+  ∃ H,
+    N < pulse H ∧
+      4 ≤ H ∧
+        (∃ a, Law a (pulse H) (H - 2)) ∧
+          ∀ (a : Nat → Nat),
+            Law a (pulse H) (H - 2) →
+              next a (pulse H) = a (pulse H) + 2 ∧
+                ∀ (k : Nat),
+                  H ≤ k →
+                    Frequency a k (k + if (k - (H - 1)) % 3 = 0 then 1 else 0) ∧
+                      a (tri k - 1) + 2 = k ∧ a (tri k - 2) = k
+'Pulse.begins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.arbitrarily_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pulse/Unit
+Pulse.unit :
+  (∃ a, Law a 4 4) ∧
+    ∀ (a : Nat → Nat),
+      Law a 4 4 →
+        a 4 = next a 4 + 1 ∧
+          ∀ (k : Nat),
+            7 ≤ k → Frequency a k (k + if k % 3 = 0 then 1 else 0) ∧ a (tri k - 8) + 2 = k ∧ a (tri k - 9) = k
+'Pulse.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.not_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pulse/Close
+'Pulse.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.unit_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+After/Pattern
+'After.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.behind' depends on axioms: [propext, Classical.choice, Quot.sound]
+After/Sums
+'After.last_sum' depends on axioms: [propext, Quot.sound]
+'After.votes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+After/Advance
+'After.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.flat_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+After/Tests
+'After.early' depends on axioms: [propext, Quot.sound]
+'After.prior_good' depends on axioms: [propext, Quot.sound]
+'After.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.expect' depends on axioms: [propext, Quot.sound]
+After/Costs
+'After.first_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.amount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.grows' depends on axioms: [propext, Quot.sound]
+'After.tail_charge' depends on axioms: [propext, Quot.sound]
+After/Plans
+'After.on_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.off_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.later_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+After/Start
+'After.clip_stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.old_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.clip_equal' depends on axioms: [propext, Quot.sound]
+After/Opening
+'After.init_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.initial_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+After/Full
+'After.advance_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.all_predictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+After/Teeth
+'After.tooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.count_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.count_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+After/Count
+'After.advance_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'After.sum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Floor
+'Crossover.exact_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.real_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Pieces
+'Crossover.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Approx
+'Crossover.clock_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Uniform
+'Crossover.fit_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.uniform_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Profile
+'Crossover.breakpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.inverse_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.large_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Scale
+Crossover.all_scales {m : ℕ} (hm : 1 ≤ m) (B : ℕ) :
+  ∃ ε C,
+    0 < ε ∧
+      0 < C ∧
+        ∀ (d : ℝ),
+          0 < d →
+            d ≤ ε →
+              ∀ (i : ℕ),
+                1 ≤ i → d ^ 2 * ↑i ≤ ↑B → Original d m i (Q d m) ∧ |d * ↑(Q d m i) - profile (d ^ 2 * ↑i)| ≤ C * d
+'Crossover.near_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.scaling_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Audit
+Crossover.main {m : ℕ} (hm : 1 ≤ m) (B : ℕ) :
+  ∃ ε C,
+    0 < ε ∧
+      0 < C ∧
+        ∀ (d : ℝ),
+          0 < d →
+            d ≤ ε →
+              ∀ (i : ℕ),
+                1 ≤ i →
+                  d ^ 2 * ↑i ≤ ↑B →
+                    (∃ a, Problem d m i a) ∧
+                      ∀ (a : ℕ → ℕ), Problem d m i a → |d * ↑(a i) - profile (d ^ 2 * ↑i)| ≤ C * d
+'Crossover.audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Correction
+'Crossover.harmonic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Clocks
+'Crossover.Late.increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Late.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Allowance
+'Crossover.Late.LateTime.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Sample
+'Crossover.Late.LateTime.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Induction
+'Crossover.Late.takeSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Late.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Cubic
+Crossover.Late.cubic {m : ℕ} (hm : 1 ≤ m) :
+  ∃ ε c C,
+    0 < ε ∧
+      0 < c ∧
+        0 < C ∧
+          ∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ ε →
+                ∀ (i : ℕ),
+                  1 ≤ i →
+                    δ ^ 3 * ↑i ≤ c →
+                      (∃ a, Problem δ m i a) ∧
+                        ∀ (a : ℕ → ℕ),
+                          Problem δ m i a → |δ * ↑(a i) - profile (δ ^ 2 * ↑i)| ≤ C * δ * (1 + (δ ^ 2 * ↑i) ^ 2)
+Crossover.Late.universal {m : ℕ} (hm : 1 ≤ m) :
+  ∃ ε c C,
+    0 < ε ∧
+      0 < c ∧
+        0 < C ∧
+          ∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ ε →
+                ∀ (i : ℕ),
+                  1 ≤ i →
+                    δ ^ 3 * ↑i ≤ c →
+                      ∀ (F : Op m),
+                        Gate δ F →
+                          (∃ a, LegalTo F a i) ∧
+                            ∀ (a : ℕ → ℕ),
+                              LegalTo F a i → |δ * ↑(a i) - profile (δ ^ 2 * ↑i)| ≤ C * δ * (1 + (δ ^ 2 * ↑i) ^ 2)
+'Crossover.Late.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Late.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Late.longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Late.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Means
+Crossover.all_means {m : ℕ} (hm : 1 ≤ m) :
+  ∃ ε c C,
+    0 < ε ∧
+      0 < c ∧
+        0 < C ∧
+          ∀ (d : ℝ),
+            0 < d →
+              d ≤ ε →
+                ∀ (i : ℕ),
+                  1 ≤ i →
+                    d ^ 3 * ↑i ≤ c →
+                      ∀ (M : Vec m → ℝ),
+                        Mean M →
+                          (∃ a, LegalTo (scaled d M) a i) ∧
+                            ∀ (a : ℕ → ℕ),
+                              LegalTo (scaled d M) a i →
+                                |d * ↑(a i) - profile (d ^ 2 * ↑i)| ≤ C * d * (1 + (d ^ 2 * ↑i) ^ 2)
+'Crossover.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.all_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Joint
+Crossover.Late.logarithm {m : ℕ} (hm : 1 ≤ m) :
+  ∃ ε C,
+    0 < ε ∧
+      0 < C ∧
+        ∀ (d : ℝ),
+          0 < d →
+            d ≤ ε →
+              ∀ (i : ℕ),
+                1 ≤ i →
+                  1 ≤ d ^ 2 * ↑i →
+                    d * (d ^ 2 * ↑i) ^ 2 ≤ 1 →
+                      (∃ a, Problem d m i a) ∧
+                        ∀ (a : ℕ → ℕ), Problem d m i a → |d * ↑(a i) - d ^ 2 * ↑i - Real.log (d ^ 2 * ↑i) / 2| ≤ C
+Crossover.Late.ratio {m : ℕ} {e : ℝ} (hm : 1 ≤ m) (ep : 0 < e) :
+  ∃ η T,
+    0 < η ∧
+      1 ≤ T ∧
+        ∀ (d : ℝ),
+          0 < d →
+            ∀ (i : ℕ),
+              1 ≤ i →
+                T ≤ d ^ 2 * ↑i →
+                  d ^ 3 * ↑i ≤ η → (∃ a, Problem d m i a) ∧ ∀ (a : ℕ → ℕ), Problem d m i a → |↑(a i) / (d * ↑i) - 1| ≤ e
+'Crossover.Late.logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Late.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Euler
+Crossover.Late.asymptotic {m : ℕ} (hm : 1 ≤ m) :
+  ∃ ε c C,
+    0 < ε ∧
+      0 < c ∧
+        0 < C ∧
+          ∀ (d : ℝ),
+            0 < d →
+              d ≤ ε →
+                ∀ (i : ℕ),
+                  1 ≤ i →
+                    1 ≤ d ^ 2 * ↑i →
+                      d ^ 3 * ↑i ≤ c →
+                        (∃ a, Problem d m i a) ∧
+                          ∀ (a : ℕ → ℕ),
+                            Problem d m i a →
+                              |d * ↑(a i) - d ^ 2 * ↑i - Real.log (d ^ 2 * ↑i) / 2 - Real.eulerMascheroniConstant / 2| ≤
+                                C * d * (d ^ 2 * ↑i) ^ 2 + (3 + Real.log (d ^ 2 * ↑i) / 4) / (d ^ 2 * ↑i)
+'Crossover.Late.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Late.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/EulerLimit
+Crossover.Late.eulerLimit {m : ℕ} {e : ℝ} (hm : 1 ≤ m) (ep : 0 < e) :
+  ∃ η T,
+    0 < η ∧
+      1 ≤ T ∧
+        ∀ (d : ℝ),
+          0 < d →
+            ∀ (i : ℕ),
+              1 ≤ i →
+                T ≤ d ^ 2 * ↑i →
+                  d * (d ^ 2 * ↑i) ^ 2 ≤ η →
+                    (∃ a, Problem d m i a) ∧
+                      ∀ (a : ℕ → ℕ),
+                        Problem d m i a →
+                          |d * ↑(a i) - d ^ 2 * ↑i - Real.log (d ^ 2 * ↑i) / 2 - Real.eulerMascheroniConstant / 2| ≤ e
+'Crossover.Late.eulerLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Velocity
+'Boundary.Speed.first_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Speed.last_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Speed.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Transfer
+'Boundary.Speed.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Speed.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Product
+Boundary.Speed.product {m : ℕ} {a : ℕ → ℕ} {F : Op m} (hm : 1 ≤ m) (law : Solution F a) (g : Internal F) :
+  lower a * upper a = 2
+'Boundary.Speed.lowerTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Speed.upperTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Speed.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Counterexample
+Boundary.Speed.limit_value {m : ℕ} {a : ℕ → ℕ} {F : Op m} {x : ℝ} (hm : 1 ≤ m) (law : Solution F a) (g : Internal F)
+  (lim : Tendsto (ratio a) atTop (𝓝 x)) : x = √2
+Boundary.Speed.oscillatory :
+  ∃ G,
+    Internal G ∧
+      (∃ a, Solution G a) ∧
+        ∀ (a : ℕ → ℕ),
+          Solution G a → lower a ≤ 1 ∧ 2 ≤ upper a ∧ lower a * upper a = 2 ∧ ¬∃ x, Tendsto (ratio a) atTop (𝓝 x)
+'Boundary.Speed.limit_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Speed.oscillatory' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Sharp
+'Crossover.Sharp.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Sharp.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossover.Sharp.unavoidable {A B : ℝ} (ap : 0 < A) (hi : A < B) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ ε →
+            ∃ n,
+              1 ≤ n ∧
+                A ≤ d ^ 2 * ↑n ∧
+                  d ^ 2 * ↑n ≤ B ∧ ∀ (z : ℕ), 1 / 2 - (A + 1) * d / (2 * A) ≤ |↑z - profile (d ^ 2 * ↑n) / d|
+'Crossover.Sharp.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Post
+Crossover.Post.exact_rows {m q k : ℕ} {d : ℝ} (hm : 2 ≤ m) (dp : 0 < d) (small : d * (2 * ↑m - 1) < 1)
+  (lo : d * (↑q - 1) < 1) (hi : 1 ≤ d * ↑q) (cap : d * ↑(width q k) < 2) :
+  Problem d m (stop m q k) (Q d m) ∧ ∀ (a : ℕ → ℕ), Problem d m (stop m q k) a → Predicted m q k (fl d) a
+'Crossover.Post.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Post.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Switch
+'Crossover.Post.explicit_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Post.unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Fraction
+'Crossover.Post.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Post.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Counting
+'Crossover.Post.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Post.switch_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Post.identity_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Density
+'Crossover.Post.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Post.last_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Post.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Proportion
+Crossover.Post.proportion {q k : ℕ} {d : ℝ} (dp : 0 < d) (small : d < 1 / 5) (lo : d * (↑q - 1) < 1) (hi : 1 ≤ d * ↑q)
+  (cap : d * ↑(width q k) < 2) (last : 2 ≤ d * ↑(width q (k + 1))) :
+  |↑(drops 3 q (fl d) (k + 1)) / ↑(beginRow 3 q (k + 2) - beginRow 3 q 1) - 4 / 27| ≤ 10 * d
+'Crossover.Post.positions' depends on axioms: [propext, Quot.sound]
+'Crossover.Post.proportion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Window
+'Crossover.Beyond.upper_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Beyond.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Beyond.one_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Beyond.start_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/BandStep
+'Crossover.Beyond.bounded_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Beyond.read_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Beyond.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Beyond
+Crossover.Beyond.extended {m : ℕ} (hm : 1 ≤ m) :
+  ∃ ε b,
+    0 < ε ∧
+      0 < b ∧
+        ∀ (d : ℝ),
+          0 < d →
+            d ≤ ε →
+              ∀ (n : ℕ),
+                d ^ 3 * ↑n ≤ b * (-log d + log (-log d / 32)) →
+                  (∃ a, Problem d m n a) ∧ ∀ (M : Vec m → ℝ), Mean M → ∃ a, LegalTo (scaled d M) a n
+'Crossover.Beyond.sustain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Beyond.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Beyond.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/RungSize
+'Crossover.Quartic.Seed.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.Seed.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/RungStrip
+'Crossover.Quartic.Seed.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Reserve
+'Crossover.Quartic.err_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/AdvanceChain
+'Crossover.Quartic.Frame.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.Frame.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/Quartic
+'Crossover.Quartic.Data.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/QuarticLog
+Crossover.Quartic.main {m : ℕ} (hm : 1 ≤ m) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ ε →
+            ∀ (n : ℕ),
+              4000000000000 * d ^ 4 * ↑n ≤ -log d + log (-log d / 32) →
+                (∃ a, Problem d m n a) ∧ ∀ (M : Vec m → ℝ), Mean M → ∃ a, LegalTo (scaled d M) a n
+'Crossover.Quartic.Data.longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.main_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/QuarticProfile
+'Crossover.Quartic.Seed.shadow_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.start_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/QuarticEuler
+Crossover.Quartic.euler {m : ℕ} {e : ℝ} (hm : 1 ≤ m) (ep : 0 < e) :
+  ∃ η T,
+    0 < η ∧
+      1 ≤ T ∧
+        ∀ (d : ℝ),
+          0 < d →
+            ∀ (i : ℕ),
+              1 ≤ i →
+                T ≤ d ^ 2 * ↑i →
+                  d ^ 3 * ↑i ≤ η →
+                    (∃ a, Problem d m i a) ∧
+                      ∀ (a : ℕ → ℕ),
+                        Problem d m i a →
+                          |d * ↑(a i) - d ^ 2 * ↑i - Real.log (d ^ 2 * ↑i) / 2 - Real.eulerMascheroniConstant / 2| ≤ e
+'Crossover.Quartic.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/QuarticUnified
+'Crossover.Quartic.common_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.unified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/QuarticRatio
+Crossover.Quartic.ratio {m : ℕ} {e : ℝ} (hm : 1 ≤ m) (ep : 0 < e) :
+  ∃ η T,
+    0 < η ∧
+      1 ≤ T ∧
+        ∀ (d : ℝ),
+          0 < d →
+            ∀ (i : ℕ),
+              1 ≤ i →
+                T ≤ d ^ 2 * ↑i →
+                  d ^ 4 * ↑i ≤ η → (∃ a, Problem d m i a) ∧ ∀ (a : ℕ → ℕ), Problem d m i a → |↑(a i) / (d * ↑i) - 1| ≤ e
+'Crossover.Quartic.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/QuarticMain
+Crossover.Quartic.profile_all {m : ℕ} (hm : 1 ≤ m) :
+  ∃ ε C,
+    0 < ε ∧
+      0 < C ∧
+        ∀ (d : ℝ),
+          0 < d →
+            d ≤ ε →
+              ∀ (i : ℕ),
+                1 ≤ i →
+                  d ^ 4 * ↑i ≤ 1 / 1000000000000 →
+                    ((∃ a, Problem d m i a) ∧
+                        ∀ (a : ℕ → ℕ),
+                          Problem d m i a →
+                            |d * ↑(a i) - profile (d ^ 2 * ↑i)| ≤ C * (d * (1 + d ^ 2 * ↑i) + (d * (d ^ 2 * ↑i)) ^ 2)) ∧
+                      ∀ (M : Vec m → ℝ),
+                        Mean M →
+                          (∃ a, LegalTo (scaled d M) a i) ∧
+                            ∀ (a : ℕ → ℕ),
+                              LegalTo (scaled d M) a i →
+                                |d * ↑(a i) - profile (d ^ 2 * ↑i)| ≤
+                                  C * (d * (1 + d ^ 2 * ↑i) + (d * (d ^ 2 * ↑i)) ^ 2)
+'Crossover.Quartic.profile_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/QuarticPath
+'Crossover.Quartic.Gaps.one_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crossover.Quartic.Gaps.choose_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Limit/QuarticSharp
+Crossover.Quartic.Gaps.obstruction {m : ℕ} (j : Fin m) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (d : ℝ),
+        0 < d →
+          d ≤ ε →
+            ∃ n,
+              1 ≤ n ∧
+                2 / 5 ≤ d ^ 3 * ↑n ∧
+                  d ^ 3 * ↑n ≤ 2 ∧
+                    (∃ a, LegalTo (scaled d (observe j)) a n) ∧
+                      ∀ (a : ℕ → ℕ),
+                        LegalTo (scaled d (observe j)) a n →
+                          1 / 2 - d ^ 2 ≤ |d * ↑(a n) - profile (d ^ 2 * ↑n)| ∧
+                            2 / 5 ≤
+                              |d * ↑(a n) - d ^ 2 * ↑n - Real.log (d ^ 2 * ↑n) / 2 - Real.eulerMascheroniConstant / 2|
+'Crossover.Quartic.Gaps.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checked all selected modules: 96
+
+Independent clean unit build with 14 shared prerequisites and 14 extra modules.
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Boundary/Core
+'Boundary.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Solution.unique' depends on axioms: [propext, Quot.sound]
+Boundary/Stairs
+'Boundary.stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Blocks
+'Boundary.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.Regular.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Tail
+'Boundary.Regular.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boundary/Probe
+'Boundary.single_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.standard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Potential
+'Cross.triangle' depends on axioms: [propext, Quot.sound]
+'Cross.steep' depends on axioms: [propext, Quot.sound]
+Cross/Shift
+'Cross.upper_increment' depends on axioms: [propext, Quot.sound]
+'Cross.lower_increment' depends on axioms: [propext, Quot.sound]
+Cross/Budget
+'Cross.error_pay' depends on axioms: [propext, Quot.sound]
+'Cross.Window.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Propagate
+'Cross.Fits.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Early
+'Cross.early_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Shadow
+'Cross.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Crossover
+Cross.crossover {m L A T : Nat} {g : Nat → Nat} {F : Op m} (w : Window m L A T) (h : Rate L g) (f : Pinched F g)
+  (u : Isotone F) :
+  LegalTo F (seq F) (T * (L * L)) ∧
+    ∀ (n : Nat),
+      1 ≤ n →
+        n ≤ T * (L * L) →
+          seq F n ≤ A * L ∧ P g (seq F n) ≤ n + 256 * (A * 2 ^ T) * L ∧ n ≤ P g (seq F n) + 256 * (A * 2 ^ T) * L
+'Cross.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cross/Arithmetic
+'Cross.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.rational' depends on axioms: [propext, Quot.sound]
+'Cross.rat_exact' depends on axioms: [propext]
+'Cross.Legality.unique' depends on axioms: [propext, Quot.sound]
+Pulse/Core
+'Pulse.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.Law.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.Law.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pulse.Frequency.unique' depends on axioms: [propext, Quot.sound]
+UnitCase/Word
+'UnitCase.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Start
+'UnitCase.flat_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.minus_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.plus_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.head_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Negative
+'UnitCase.moving_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.growing_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Head
+'UnitCase.head_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Positive
+'UnitCase.right_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Profile
+'UnitCase.small_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.pulse_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.begins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Advance
+'UnitCase.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Base
+'UnitCase.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Lift
+'UnitCase.Window.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.Window.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Rows
+'UnitCase.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Mass
+'UnitCase.two_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.constant_mass' depends on axioms: [propext, Quot.sound]
+'UnitCase.At.count' depends on axioms: [propext, Quot.sound]
+UnitCase/Census
+'UnitCase.upper_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.lower_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.settled' depends on axioms: [propext, Quot.sound]
+'UnitCase.last_loss' depends on axioms: [propext, Quot.sound]
+UnitCase/Counts
+'UnitCase.three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitCase/Law
+UnitCase.unit {m H r : Nat} {e : Int} (hm : 2 ≤ m) (big : 2 * m + 4 ≤ H) (pos : r < H) (sign : e = -1 ∨ e = 1) :
+  Changed (actual m H r e) m H r e ∧
+    seq (avg m) (index m H r) = H ∧
+      ∀ (a : Nat → Nat),
+        Changed a m H r e →
+          (∀ (n : Nat), 1 ≤ n → a n ≤ seq (avg m) n + 1 ∧ seq (avg m) n ≤ a n + 1) ∧
+            (∀ (t : Nat), At a m (H + t) (profile (↑m) (↑H) (↑r) e ↑t)) ∧ ∀ (h : Nat), H + m ≤ h → Pulse.Frequency a h h
+UnitCase.sharp {m H : Nat} (hm : 2 ≤ m) (big : 2 * m + 4 ≤ H) :
+  Pulse.Frequency (actual m H (H - 1) 1) (H + m - 1) (H + m) ∧
+    ¬Pulse.Frequency (actual m H (H - 1) 1) (H + m - 1) (H + m - 1)
+UnitCase.infinitely_many_drops {m H : Nat} (hm : 2 ≤ m) (big : 2 * m + 4 ≤ H) (N : Nat) :
+  ∃ i, N ≤ i ∧ actual m H 1 (-1) (i + 1) < actual m H 1 (-1) i
+'UnitCase.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCase.infinitely_many_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checked all selected modules: 28
+
+Verified distinct modules across both builds: 110
